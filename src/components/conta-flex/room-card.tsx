@@ -4,6 +4,7 @@ import type { FC } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Label } from '@/components/ui/label';
 import { PlusCircle, Trash2, Lightbulb, Snowflake, Wind, ShowerHead, Refrigerator, Microwave, Tv2, Flame } from 'lucide-react';
 import type { Room } from '@/app/page';
 import ApplianceItem from './appliance-item';
