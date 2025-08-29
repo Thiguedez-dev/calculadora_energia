@@ -50,7 +50,7 @@ const initialRooms: Room[] = [
     },
     {
       id: 'room-2', name: 'Quarto 2', icon: 'Bed', appliances: [
-        { id:- 'app-2-1', name: 'Luz', power: '10', hoursPerDay: '1', daysPerMonth: '30', selected: true, isAiLoading: false },
+        { id: 'app-2-1', name: 'Luz', power: '10', hoursPerDay: '1', daysPerMonth: '30', selected: true, isAiLoading: false },
         { id: 'app-2-2', name: 'Ventilador', power: '100', hoursPerDay: '7', daysPerMonth: '25', selected: true, isAiLoading: false },
       ], gridArea: 'quarto2'
     },
@@ -65,6 +65,7 @@ const initialRooms: Room[] = [
         { id: 'app-4-1', name: 'Luz', power: '20', hoursPerDay: '8', daysPerMonth: '30', selected: true, isAiLoading: false },
         { id: 'app-4-2', name: 'Geladeira', power: '150', hoursPerDay: '24', daysPerMonth: '30', selected: true, isAiLoading: false },
         { id: 'app-4-3', name: 'Micro-ondas', power: '1200', hoursPerDay: '0.25', daysPerMonth: '30', selected: true, isAiLoading: false },
+        { id: 'app-4-4', name: 'Fogão', power: '3000', hoursPerDay: '1.5', daysPerMonth: '20', selected: true, isAiLoading: false },
       ], gridArea: 'cozinha'
     },
     {
