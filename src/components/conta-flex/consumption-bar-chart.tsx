@@ -1,8 +1,7 @@
-
 "use client"
 
 import * as React from "react"
-import { Bar, BarChart, CartesianGrid, XAxis, YAxis, ResponsiveContainer, Tooltip } from "recharts"
+import { Bar, BarChart, CartesianGrid, XAxis, YAxis, ResponsiveContainer, Tooltip, LabelList } from "recharts"
 
 import {
   Card,
@@ -49,7 +48,7 @@ export default function ConsumptionBarChart({ rooms }: ConsumptionBarChartProps)
                 kwh: parseFloat(totalKwh.toFixed(2)),
             };
         }).filter(d => d.kwh > 0)
-        .sort((a, b) => b.kwh - a.kwh);
+        .sort((a, b) => a.kwh - b.kwh);
 
         return { data: chartData, chartConfig };
     }, [rooms]);
@@ -68,30 +67,41 @@ export default function ConsumptionBarChart({ rooms }: ConsumptionBarChartProps)
         <ChartContainer config={chartConfig} className="h-[300px] w-full">
             <ResponsiveContainer width="100%" height="100%">
                 <BarChart 
+                    layout="vertical"
                     data={data}
-                    margin={{ top: 5, right: 10, left: -10, bottom: 5 }}
+                    margin={{ top: 5, right: 40, left: 10, bottom: 5 }}
                 >
-                    <CartesianGrid vertical={false} strokeDasharray="3 3" />
+                    <CartesianGrid horizontal={false} strokeDasharray="3 3" />
                     <XAxis 
+                        type="number"
+                        hide
+                    />
+                    <YAxis 
                         dataKey="room" 
                         type="category" 
                         tickLine={false} 
                         axisLine={false} 
                         tickMargin={10}
-                        angle={-45}
-                        textAnchor="end"
-                        height={60}
+                        width={80}
                         fontSize={12}
                     />
-                    <YAxis dataKey="kwh" type="number" />
                     <Tooltip 
                         cursor={{ fill: 'hsl(var(--muted))' }}
                         content={<ChartTooltipContent 
-                            formatter={(value, name) => `${value.toLocaleString('pt-BR')} kWh`}
+                            formatter={(value) => `${value.toLocaleString('pt-BR')} kWh`}
                             labelFormatter={(label) => data.find(d => d.room === label)?.room}
                         />} 
                     />
-                    <Bar dataKey="kwh" fill="var(--color-kwh)" radius={5} />
+                    <Bar dataKey="kwh" fill="var(--color-kwh)" radius={5} >
+                         <LabelList 
+                            dataKey="kwh" 
+                            position="right" 
+                            offset={8}
+                            className="fill-foreground"
+                            fontSize={12}
+                            formatter={(value: number) => value.toLocaleString('pt-BR')}
+                        />
+                    </Bar>
                 </BarChart>
             </ResponsiveContainer>
         </ChartContainer>
