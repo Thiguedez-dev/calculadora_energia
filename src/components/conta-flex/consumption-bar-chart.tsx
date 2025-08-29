@@ -22,17 +22,6 @@ interface ConsumptionBarChartProps {
     rooms: Room[];
 }
 
-const COLORS = [
-    '#3b82f6', // blue-500
-    '#8b5cf6', // violet-500
-    '#ec4899', // pink-500
-    '#f59e0b', // amber-500
-    '#6366f1', // indigo-500
-    '#22c55e', // green-500
-    '#ef4444', // red-500
-    '#f97316', // orange-500
-];
-
 export default function ConsumptionBarChart({ rooms }: ConsumptionBarChartProps) {
     const { data, chartConfig } = React.useMemo(() => {
         const chartConfig: ChartConfig = {
@@ -60,7 +49,7 @@ export default function ConsumptionBarChart({ rooms }: ConsumptionBarChartProps)
                 kwh: parseFloat(totalKwh.toFixed(2)),
             };
         }).filter(d => d.kwh > 0)
-        .sort((a, b) => b.kwh - a.kwh);
+        .sort((a, b) => a.kwh - b.kwh);
 
         return { data: chartData, chartConfig };
     }, [rooms]);
@@ -76,10 +65,14 @@ export default function ConsumptionBarChart({ rooms }: ConsumptionBarChartProps)
         <CardDescription>Comparativo de consumo em kWh</CardDescription>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={chartConfig}>
-            <ResponsiveContainer width="100%" height={250}>
-                <BarChart data={data} layout="vertical" margin={{ left: 10, right: 30 }}>
-                    <CartesianGrid horizontal={false} />
+        <ChartContainer config={chartConfig} className="h-[300px] w-full">
+            <ResponsiveContainer width="100%" height="100%">
+                <BarChart 
+                    data={data} 
+                    layout="vertical" 
+                    margin={{ top: 5, right: 10, left: 10, bottom: 5 }}
+                >
+                    <CartesianGrid horizontal={false} strokeDasharray="3 3" />
                     <YAxis 
                         dataKey="room" 
                         type="category" 
@@ -97,7 +90,7 @@ export default function ConsumptionBarChart({ rooms }: ConsumptionBarChartProps)
                             hideLabel
                         />} 
                     />
-                    <Bar dataKey="kwh" fill="var(--color-kwh)" radius={4} />
+                    <Bar dataKey="kwh" fill="var(--color-kwh)" radius={5} barSize={20} />
                 </BarChart>
             </ResponsiveContainer>
         </ChartContainer>
