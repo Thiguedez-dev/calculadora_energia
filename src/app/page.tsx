@@ -2,16 +2,16 @@
 "use client";
 
 import { useState } from 'react';
-import { motion, Reorder } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { suggestPowerConsumption, type SuggestPowerConsumptionInput } from '@/ai/flows/suggest-power-consumption';
-import { Calculator, PlusCircle, AlertTriangle, Loader2, LayoutGrid, List } from 'lucide-react';
+import { Calculator, PlusCircle, AlertTriangle, Loader2, Bed, ChefHat, Home as HomeIcon, ShowerHead, Tv2, CarFront } from 'lucide-react';
 import AppHeader from '@/components/conta-flex/header';
 import SettingsAccordion from '@/components/conta-flex/settings-accordion';
-import RoomCard from '@/components/conta-flex/room-card';
 import ResultsDisplay from '@/components/conta-flex/results-display';
-import RoomGrid from '@/components/conta-flex/room-grid';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import RoomCard from '@/components/conta-flex/room-card';
 
 export interface Appliance {
   id: string;
@@ -28,6 +28,7 @@ export interface Room {
   name: string;
   icon: string;
   appliances: Appliance[];
+  gridArea: string;
 }
 
 export interface Settings {
@@ -43,54 +44,71 @@ export interface Results {
 
 const initialRooms: Room[] = [
     {
-      id: 'room-1', name: 'Sala de TV', icon: 'Tv2', appliances: [
-        { id: 'app-1-1', name: 'Luz', power: '15', hoursPerDay: '6', daysPerMonth: '30', selected: true, isAiLoading: false },
-        { id: 'app-1-2', name: 'TV', power: '200', hoursPerDay: '5', daysPerMonth: '28', selected: true, isAiLoading: false },
-        { id: 'app-1-3', name: 'Video Game', power: '150', hoursPerDay: '2', daysPerMonth: '15', selected: true, isAiLoading: false },
-      ]
+      id: 'room-1', name: 'Quarto 1', icon: 'Bed', appliances: [
+        { id: 'app-1-1', name: 'Luz', power: '15', hoursPerDay: '4', daysPerMonth: '30', selected: true, isAiLoading: false },
+        { id: 'app-1-2', name: 'Ar Condicionado', power: '1000', hoursPerDay: '8', daysPerMonth: '20', selected: true, isAiLoading: false },
+        { id: 'app-1-3', name: 'Carregador de Celular', power: '5', hoursPerDay: '8', daysPerMonth: '30', selected: true, isAiLoading: false },
+      ], gridArea: 'quarto1'
     },
     {
-      id: 'room-2', name: 'Banheiro', icon: 'ShowerHead', appliances: [
-        { id: 'app-2-1', name: 'Luz', power: '10', hoursPerDay: '2', daysPerMonth: '30', selected: true, isAiLoading: false },
-        { id: 'app-2-2', name: 'Chuveiro Elétrico', power: '5500', hoursPerDay: '0.5', daysPerMonth: '30', selected: true, isAiLoading: false },
-      ]
+      id: 'room-2', name: 'Quarto 2', icon: 'Bed', appliances: [
+        { id: 'app-2-1', name: 'Luz', power: '15', hoursPerDay: '4', daysPerMonth: '30', selected: true, isAiLoading: false },
+        { id: 'app-2-2', name: 'Computador', power: '300', hoursPerDay: '6', daysPerMonth: '25', selected: true, isAiLoading: false },
+        { id: 'app-2-3', name: 'Carregador de Celular', power: '5', hoursPerDay: '8', daysPerMonth: '30', selected: true, isAiLoading: false },
+      ], gridArea: 'quarto2'
     },
     {
-      id: 'room-3', name: 'Quarto 1', icon: 'Bed', appliances: [
-        { id: 'app-3-1', name: 'Luz', power: '15', hoursPerDay: '4', daysPerMonth: '30', selected: true, isAiLoading: false },
-        { id: 'app-3-2', name: 'Ar Condicionado', power: '1000', hoursPerDay: '8', daysPerMonth: '20', selected: true, isAiLoading: false },
-        { id: 'app-3-3', name: 'Carregador de Celular', power: '5', hoursPerDay: '8', daysPerMonth: '30', selected: true, isAiLoading: false },
-      ]
+      id: 'room-3', name: 'Banheiro', icon: 'ShowerHead', appliances: [
+        { id: 'app-3-1', name: 'Luz', power: '10', hoursPerDay: '2', daysPerMonth: '30', selected: true, isAiLoading: false },
+        { id: 'app-3-2', name: 'Chuveiro Elétrico', power: '5500', hoursPerDay: '0.5', daysPerMonth: '30', selected: true, isAiLoading: false },
+      ], gridArea: 'banheiro'
     },
     {
-        id: 'room-4', name: 'Quarto 2', icon: 'Bed', appliances: [
-          { id: 'app-4-1', name: 'Luz', power: '15', hoursPerDay: '4', daysPerMonth: '30', selected: true, isAiLoading: false },
-          { id: 'app-4-2', name: 'Computador', power: '300', hoursPerDay: '6', daysPerMonth: '25', selected: true, isAiLoading: false },
-          { id: 'app-4-3', name: 'Carregador de Celular', power: '5', hoursPerDay: '8', daysPerMonth: '30', selected: true, isAiLoading: false },
-        ]
+      id: 'room-4', name: 'Cozinha', icon: 'ChefHat', appliances: [
+        { id: 'app-4-1', name: 'Luz', power: '20', hoursPerDay: '8', daysPerMonth: '30', selected: true, isAiLoading: false },
+        { id: 'app-4-2', name: 'Geladeira', power: '150', hoursPerDay: '24', daysPerMonth: '30', selected: true, isAiLoading: false },
+        { id: 'app-4-3', name: 'Micro-ondas', power: '1200', hoursPerDay: '0.25', daysPerMonth: '30', selected: true, isAiLoading: false },
+      ], gridArea: 'cozinha'
     },
     {
-      id: 'room-5', name: 'Cozinha', icon: 'ChefHat', appliances: [
-        { id: 'app-5-1', name: 'Luz', power: '20', hoursPerDay: '8', daysPerMonth: '30', selected: true, isAiLoading: false },
-        { id: 'app-5-2', name: 'Geladeira', power: '150', hoursPerDay: '24', daysPerMonth: '30', selected: true, isAiLoading: false },
-        { id: 'app-5-3', name: 'Micro-ondas', power: '1200', hoursPerDay: '0.25', daysPerMonth: '30', selected: true, isAiLoading: false },
-        { id: 'app-5-4', name: 'Máquina de Lavar Louça', power: '1500', hoursPerDay: '1', daysPerMonth: '10', selected: true, isAiLoading: false },
-      ]
+      id: 'room-5', name: 'Garagem', icon: 'CarFront', appliances: [
+        { id: 'app-5-1', name: 'Luz', power: '15', hoursPerDay: '1', daysPerMonth: '30', selected: true, isAiLoading: false },
+      ], gridArea: 'garagem'
     },
     {
-      id: 'room-6', name: 'Corredor', icon: 'Home', appliances: [
-         { id: 'app-6-1', name: 'Luz', power: '10', hoursPerDay: '5', daysPerMonth: '30', selected: true, isAiLoading: false },
-      ]
+      id: 'room-6', name: 'Sala', icon: 'Tv2', appliances: [
+        { id: 'app-6-1', name: 'Luz', power: '15', hoursPerDay: '6', daysPerMonth: '30', selected: true, isAiLoading: false },
+        { id: 'app-6-2', name: 'TV', power: '200', hoursPerDay: '5', daysPerMonth: '28', selected: true, isAiLoading: false },
+        { id: 'app-6-3', name: 'Video Game', power: '150', hoursPerDay: '2', daysPerMonth: '15', selected: true, isAiLoading: false },
+      ], gridArea: 'sala'
+    },
+    {
+      id: 'room-7', name: 'Corredor Fora', icon: 'HomeIcon', appliances: [
+        { id: 'app-7-1', name: 'Luz', power: '10', hoursPerDay: '5', daysPerMonth: '30', selected: true, isAiLoading: false },
+      ], gridArea: 'corredorFora'
+    },
+    {
+      id: 'room-8', name: 'Corredor', icon: 'HomeIcon', appliances: [
+        { id: 'app-8-1', name: 'Luz', power: '10', hoursPerDay: '5', daysPerMonth: '30', selected: true, isAiLoading: false },
+      ], gridArea: 'corredor'
     },
   ];
 
+const iconMap: { [key: string]: React.ElementType } = {
+  Bed,
+  ChefHat,
+  HomeIcon,
+  ShowerHead,
+  Tv2,
+  CarFront,
+};
 
 export default function Home() {
   const [rooms, setRooms] = useState<Room[]>(initialRooms);
   const [settings, setSettings] = useState<Settings>({ tariff: '0.75', tax: '0', fixedFee: '0' });
   const [results, setResults] = useState<Results | null>(null);
   const [isCalculating, setIsCalculating] = useState(false);
-  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
+  const [selectedRoom, setSelectedRoom] = useState<Room | null>(null);
   const { toast } = useToast();
 
   const handleSettingsChange = (field: keyof Settings, value: string) => {
@@ -98,31 +116,20 @@ export default function Home() {
   };
 
   const handleApplianceChange = (roomId: string, applianceId: string, field: keyof Appliance, value: string | boolean) => {
-    setRooms(prevRooms => prevRooms.map(room => {
+    const updateRooms = (prevRooms: Room[]) => prevRooms.map(room => {
       if (room.id === roomId) {
-        return {
-          ...room,
-          appliances: room.appliances.map(app =>
-            app.id === applianceId ? { ...app, [field]: value } : app
-          ),
-        };
+        const updatedAppliances = room.appliances.map(app =>
+          app.id === applianceId ? { ...app, [field]: value } : app
+        );
+        const updatedRoom = { ...room, appliances: updatedAppliances };
+        if (selectedRoom?.id === roomId) {
+          setSelectedRoom(updatedRoom);
+        }
+        return updatedRoom;
       }
       return room;
-    }));
-  };
-
-  const addRoom = () => {
-    const newRoom: Room = {
-      id: `room-${Date.now()}`,
-      name: `Novo Cômodo`,
-      icon: 'Home',
-      appliances: []
-    };
-    setRooms(prev => [...prev, newRoom]);
-  };
-
-  const removeRoom = (roomId: string) => {
-    setRooms(prev => prev.filter(room => room.id !== roomId));
+    });
+    setRooms(updateRooms);
   };
   
   const addAppliance = (roomId: string) => {
@@ -135,15 +142,33 @@ export default function Home() {
       selected: true,
       isAiLoading: false
     };
-    setRooms(prevRooms => prevRooms.map(room =>
-      room.id === roomId ? { ...room, appliances: [...room.appliances, newAppliance] } : room
-    ));
+    const updateRooms = (prevRooms: Room[]) => prevRooms.map(room => {
+        if (room.id === roomId) {
+          const updatedRoom = { ...room, appliances: [...room.appliances, newAppliance] };
+          if (selectedRoom?.id === roomId) {
+            setSelectedRoom(updatedRoom);
+          }
+          return updatedRoom;
+        }
+        return room;
+      }
+    );
+     setRooms(updateRooms);
   };
 
   const removeAppliance = (roomId: string, applianceId: string) => {
-    setRooms(prevRooms => prevRooms.map(room =>
-      room.id === roomId ? { ...room, appliances: room.appliances.filter(app => app.id !== applianceId) } : room
-    ));
+    const updateRooms = (prevRooms: Room[]) => prevRooms.map(room => {
+        if (room.id === roomId) {
+            const updatedAppliances = room.appliances.filter(app => app.id !== applianceId);
+            const updatedRoom = { ...room, appliances: updatedAppliances };
+            if (selectedRoom?.id === roomId) {
+              setSelectedRoom(updatedRoom);
+            }
+            return updatedRoom;
+        }
+        return room
+    });
+    setRooms(updateRooms);
   };
 
   const handleAiSuggest = async (roomId: string, applianceId: string, applianceName: string) => {
@@ -219,41 +244,61 @@ export default function Home() {
     }, 1000); 
   };
   
-  const MainContent = () => (
-    <div className="flex-1 p-8 overflow-auto">
-      <div className="flex justify-between items-center mb-6">
-        <h2 className="text-2xl font-semibold">Planta da Casa</h2>
-        <div className="flex items-center gap-2">
-          <Button variant="outline" onClick={addRoom}>
-            <PlusCircle className="mr-2 h-4 w-4" />
-            Adicionar Cômodo
-          </Button>
-          <Button variant="ghost" size="icon" onClick={() => setViewMode(viewMode === 'grid' ? 'list' : 'grid')}>
-            {viewMode === 'grid' ? <List /> : <LayoutGrid />}
-          </Button>
+  const FloorPlan = () => (
+    <div className="flex-1 p-4 md:p-8 grid place-items-center">
+       <Dialog onOpenChange={(open) => !open && setSelectedRoom(null)}>
+        <div 
+            className="grid aspect-[9/16] w-full max-w-sm grid-cols-[1fr_2fr_1fr] grid-rows-[2fr_1fr_1fr_1fr_1.5fr] gap-1"
+            style={{
+                gridTemplateAreas: `
+                    "corredorFora quarto1 quarto1"
+                    "corredorFora quarto2 corredor"
+                    "corredorFora banheiro corredor"
+                    "corredorFora cozinha corredor"
+                    "corredorFora garagem sala"
+                `
+            }}
+        >
+            {rooms.map(room => {
+                const Icon = iconMap[room.icon] || HomeIcon;
+                return (
+                    <DialogTrigger key={room.id} asChild>
+                        <motion.button
+                            style={{ gridArea: room.gridArea }}
+                            className={`flex flex-col items-center justify-center rounded-lg p-2 text-center transition-all hover:bg-primary/10 border-2 border-dashed
+                                ${room.gridArea.includes('corredor') ? 'bg-muted/50' : 'bg-card'}`}
+                            onClick={() => setSelectedRoom(room)}
+                            whileHover={{ scale: 1.05 }}
+                            whileTap={{ scale: 0.95 }}
+                        >
+                            <Icon className="h-6 w-6 md:h-8 md:w-8 text-primary mb-1 md:mb-2" />
+                            <p className="font-semibold text-xs md:text-sm">{room.name}</p>
+                        </motion.button>
+                    </DialogTrigger>
+                )
+            })}
         </div>
-      </div>
-
-      {viewMode === 'grid' ? (
-        <RoomGrid rooms={rooms} setRooms={setRooms} onRemoveRoom={removeRoom} />
-      ) : (
-        <div className="space-y-6">
-          <Reorder.Group axis="y" values={rooms} onReorder={setRooms} className="space-y-4">
-            {rooms.map(room => (
-              <Reorder.Item key={room.id} value={room} dragListener={false}>
-                <RoomCard
-                  room={room}
-                  onApplianceChange={handleApplianceChange}
-                  onAddAppliance={addAppliance}
-                  onRemoveAppliance={removeAppliance}
-                  onRemoveRoom={removeRoom}
-                  onAiSuggest={handleAiSuggest}
-                />
-              </Reorder.Item>
-            ))}
-          </Reorder.Group>
-        </div>
-      )}
+        <AnimatePresence>
+        {selectedRoom && (
+            <DialogContent className="max-w-3xl h-[80vh] flex flex-col">
+                <DialogHeader>
+                    <DialogTitle>Editando {selectedRoom.name}</DialogTitle>
+                </DialogHeader>
+                <div className="flex-1 overflow-auto -mx-6 px-6">
+                    <RoomCard
+                        room={selectedRoom}
+                        onApplianceChange={handleApplianceChange}
+                        onAddAppliance={addAppliance}
+                        onRemoveAppliance={removeAppliance}
+                        onRemoveRoom={() => {}} // Not used in dialog
+                        onAiSuggest={handleAiSuggest}
+                        isDialog={true}
+                    />
+                </div>
+            </DialogContent>
+        )}
+        </AnimatePresence>
+       </Dialog>
     </div>
   );
 
@@ -294,11 +339,9 @@ export default function Home() {
     <div className="min-h-screen bg-background font-body text-foreground">
       <AppHeader />
       <div className="flex flex-col md:flex-row" style={{ height: 'calc(100vh - 85px)'}}>
-        <MainContent />
+        <FloorPlan />
         <Sidebar />
       </div>
     </div>
   );
 }
-
-    

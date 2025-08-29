@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from 'react';
@@ -5,7 +6,7 @@ import type { Dispatch, SetStateAction } from 'react';
 import { Reorder, motion } from 'framer-motion';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 import { Button } from '../ui/button';
-import { Bed, ChefHat, Grid, Home, ShowerHead, Tv2, WashingMachine, Trash2 } from 'lucide-react';
+import { Bed, ChefHat, Grid, Home, ShowerHead, Tv2, Trash2, CarFront } from 'lucide-react';
 import type { Room } from '@/app/page';
 
 interface RoomGridProps {
@@ -21,7 +22,7 @@ const iconMap: { [key: string]: React.ElementType } = {
   Home,
   ShowerHead,
   Tv2,
-  WashingMachine,
+  CarFront,
 };
 
 const RoomGrid: React.FC<RoomGridProps> = ({ rooms, setRooms, onRemoveRoom }) => {
@@ -62,5 +63,3 @@ const RoomGrid: React.FC<RoomGridProps> = ({ rooms, setRooms, onRemoveRoom }) =>
 };
 
 export default RoomGrid;
-
-    

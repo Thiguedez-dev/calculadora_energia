@@ -1,13 +1,15 @@
+
 "use client"
 
 import type { FC } from 'react';
-import { motion, useDragControls } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Label } from '@/components/ui/label';
-import { PlusCircle, Trash2, GripVertical, Bed, ChefHat, Grid, Home, ShowerHead, Tv2, WashingMachine } from 'lucide-react';
+import { PlusCircle, Trash2, GripVertical, Bed, ChefHat, Grid, Home as HomeIcon, ShowerHead, Tv2, CarFront } from 'lucide-react';
 import type { Room } from '@/app/page';
 import ApplianceItem from './appliance-item';
+import { cn } from '@/lib/utils';
 
 interface RoomCardProps {
   room: Room;
@@ -16,21 +18,21 @@ interface RoomCardProps {
   onRemoveAppliance: (roomId: string, applianceId: string) => void;
   onRemoveRoom: (roomId: string) => void;
   onAiSuggest: (roomId: string, applianceId: string, applianceName: string) => Promise<void>;
+  isDialog?: boolean;
 }
 
 const iconMap: { [key: string]: React.ElementType } = {
   Bed,
   ChefHat,
   Grid,
-  Home,
+  HomeIcon,
   ShowerHead,
   Tv2,
-  WashingMachine,
+  CarFront,
 };
 
-const RoomCard: FC<RoomCardProps> = ({ room, onApplianceChange, onAddAppliance, onRemoveAppliance, onRemoveRoom, onAiSuggest }) => {
-  const dragControls = useDragControls();
-  const Icon = iconMap[room.icon] || Home;
+const RoomCard: FC<RoomCardProps> = ({ room, onApplianceChange, onAddAppliance, onRemoveAppliance, onRemoveRoom, onAiSuggest, isDialog = false }) => {
+  const Icon = iconMap[room.icon] || HomeIcon;
 
   const toggleSelectAll = () => {
     const allSelected = room.appliances.every(app => app.selected);
@@ -39,29 +41,31 @@ const RoomCard: FC<RoomCardProps> = ({ room, onApplianceChange, onAddAppliance, 
     });
   };
 
+  const cardProps = {
+    className: cn(isDialog ? 'border-none shadow-none' : '')
+  }
+
+  const cardContentProps = {
+    className: cn(isDialog ? 'p-0' : '')
+  }
+
   return (
-    <Card>
-      <CardHeader className="flex flex-row items-center justify-between">
-        <div className="flex items-center gap-3">
-          <Icon className="h-5 w-5 text-primary" />
-          <CardTitle className="text-xl font-semibold">{room.name}</CardTitle>
-        </div>
-        <div className="flex items-center gap-2">
-            <Button variant="ghost" size="icon" onClick={() => onRemoveRoom(room.id)} className="text-destructive">
-              <Trash2 className="h-5 w-5" />
-              <span className="sr-only">Remover Cômodo</span>
-            </Button>
-            <Button 
-                variant="ghost" 
-                size="icon" 
-                onPointerDown={(e) => dragControls.start(e)}
-                className="cursor-grab active:cursor-grabbing"
-            >
-                <GripVertical className="h-5 w-5" />
-            </Button>
-        </div>
-      </CardHeader>
-      <CardContent>
+    <Card {...cardProps}>
+     {!isDialog && (
+        <CardHeader className="flex flex-row items-center justify-between">
+            <div className="flex items-center gap-3">
+              <Icon className="h-5 w-5 text-primary" />
+              <CardTitle className="text-xl font-semibold">{room.name}</CardTitle>
+            </div>
+            <div className="flex items-center gap-2">
+                <Button variant="ghost" size="icon" onClick={() => onRemoveRoom(room.id)} className="text-destructive">
+                  <Trash2 className="h-5 w-5" />
+                  <span className="sr-only">Remover Cômodo</span>
+                </Button>
+            </div>
+        </CardHeader>
+      )}
+      <CardContent {...cardContentProps}>
         <div className="space-y-4">
            {room.appliances.length > 0 && (
             <div className="hidden md:grid md:grid-cols-[auto_1fr_1fr_1fr_1fr_auto] gap-4 items-center text-sm font-medium text-muted-foreground px-4">
@@ -101,5 +105,3 @@ const RoomCard: FC<RoomCardProps> = ({ room, onApplianceChange, onAddAppliance, 
 };
 
 export default RoomCard;
-
-    
