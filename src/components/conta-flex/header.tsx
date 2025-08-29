@@ -23,7 +23,7 @@ const AppHeader = () => (
           />
           <path
             d="M15.293 8.293l-4.293 4.293-2.293-2.293L7.293 11.707l3 3a1 1 0 001.414 0l5-5-1.414-1.414z"
-            fill="url(#logo-gradient)"
+            fill="white"
           />
         </svg>
         <h1 className="text-3xl font-bold font-headline tracking-tight text-foreground">
