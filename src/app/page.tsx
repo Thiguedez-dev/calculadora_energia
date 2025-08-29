@@ -103,10 +103,10 @@ export const iconMap: { [key: string]: React.ElementType } = {
 };
 
 export const tariffFlagValues: Record<TariffFlag, number> = {
-    verde: 0.75, // Assuming a base for green, can be adjusted
-    amarela: 0.01897,
-    vermelha1: 0.04869,
-    vermelha2: 0.07694,
+    verde: 0,
+    amarela: 0.1897,
+    vermelha1: 0.4869,
+    vermelha2: 0.7694,
     escassez_hidrica: 0.14200
 };
 
@@ -118,13 +118,7 @@ export default function Home() {
   const { toast } = useToast();
 
   const handleSettingsChange = (field: keyof Settings, value: string) => {
-    if (field === 'tariffFlag') {
-      const newFlag = value as TariffFlag;
-      const newTariff = (tariffFlagValues[newFlag] || 0).toString().replace('.', ',');
-      setSettings(prev => ({ ...prev, tariffFlag: newFlag, tariff: newTariff }));
-    } else {
-      setSettings(prev => ({ ...prev, [field]: value }));
-    }
+    setSettings(prev => ({ ...prev, [field]: value }));
   };
   
 

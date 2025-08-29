@@ -31,12 +31,9 @@ export default function Sidebar({ settings, onSettingsChange, results, setResult
         const tax = parseFloat(settings.tax.replace(',', '.'));
         const fixedFee = parseFloat(settings.fixedFee.replace(',', '.'));
         
-        // The base tariff now IS the flag value, so we don't need to add it again.
-        // If the logic were "base + flag", the calculation would be:
-        // const tariffFlagValue = tariffFlagValues[settings.tariffFlag] || 0;
-        // const effectiveTariff = tariff + tariffFlagValue;
-        const effectiveTariff = tariff;
-
+        const tariffFlagValue = tariffFlagValues[settings.tariffFlag] || 0;
+        const effectiveTariff = tariff + tariffFlagValue;
+        
         if (isNaN(tariff) || isNaN(tax) || isNaN(fixedFee)) {
           toast({
             variant: "destructive",
