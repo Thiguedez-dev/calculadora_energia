@@ -104,15 +104,16 @@ export const iconMap: { [key: string]: React.ElementType } = {
 
 export const tariffFlagValues: Record<TariffFlag, number> = {
     verde: 0,
-    amarela: 0.1897,
-    vermelha1: 0.4869,
-    vermelha2: 0.7694,
+    amarela: 0.01897,
+    vermelha1: 0.04869,
+    vermelha2: 0.07694,
     escassez_hidrica: 0.14200
 };
 
+
 export default function Home() {
   const [rooms, setRooms] = useState<Room[]>(initialRooms);
-  const [settings, setSettings] = useState<Settings>({ tariff: '0.75', tax: '0', fixedFee: '0', tariffFlag: 'verde' });
+  const [settings, setSettings] = useState<Settings>({ tariff: '0.45379', tax: '14', fixedFee: '15.50', tariffFlag: 'verde' });
   const [results, setResults] = useState<Results | null>(null);
   
   const { toast } = useToast();

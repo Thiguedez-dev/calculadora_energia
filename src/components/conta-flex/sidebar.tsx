@@ -32,7 +32,6 @@ export default function Sidebar({ settings, onSettingsChange, results, setResult
         const fixedFee = parseFloat(settings.fixedFee.replace(',', '.'));
         
         const tariffFlagValue = tariffFlagValues[settings.tariffFlag] || 0;
-        const effectiveTariff = tariff + tariffFlagValue;
         
         if (isNaN(tariff) || isNaN(tax) || isNaN(fixedFee)) {
           toast({
@@ -58,8 +57,10 @@ export default function Sidebar({ settings, onSettingsChange, results, setResult
           }
         }
 
-        const costWithTariff = totalKwh * effectiveTariff;
-        const costWithTax = costWithTariff * (1 + tax / 100);
+        const baseCost = totalKwh * tariff;
+        const tariffFlagCost = totalKwh * tariffFlagValue;
+        const costBeforeTax = baseCost + tariffFlagCost;
+        const costWithTax = costBeforeTax * (1 + tax / 100);
         const totalCost = costWithTax + fixedFee;
 
         setTimeout(() => {
