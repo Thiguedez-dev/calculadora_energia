@@ -23,21 +23,21 @@ interface ConsumptionChartProps {
 }
 
 const COLORS = [
-    "hsl(var(--chart-1))",
-    "hsl(var(--chart-2))",
-    "hsl(var(--chart-3))",
-    "hsl(var(--chart-4))",
-    "hsl(var(--chart-5))",
-    "#8884d8",
-    "#82ca9d",
-    "#ffc658",
+    '#3b82f6', // blue-500
+    '#22c55e', // green-500
+    '#ef4444', // red-500
+    '#f97316', // orange-500
+    '#8b5cf6', // violet-500
+    '#ec4899', // pink-500
+    '#f59e0b', // amber-500
+    '#6366f1', // indigo-500
 ];
 
 
 export default function ConsumptionChart({ rooms }: ConsumptionChartProps) {
     const { data, chartConfig } = React.useMemo(() => {
         const chartConfig: ChartConfig = {};
-        const data = rooms.map(room => {
+        const data = rooms.map((room, index) => {
             const totalKwh = room.appliances
                 .filter(app => app.selected)
                 .reduce((total, app) => {
@@ -50,12 +50,16 @@ export default function ConsumptionChart({ rooms }: ConsumptionChartProps) {
                     return total;
                 }, 0);
             
-            chartConfig[room.name] = { label: room.name };
+            const color = COLORS[index % COLORS.length];
+            chartConfig[room.name] = { 
+              label: room.name,
+              color: color
+            };
 
             return {
                 name: room.name,
                 value: parseFloat(totalKwh.toFixed(2)),
-                fill: COLORS[rooms.indexOf(room) % COLORS.length]
+                fill: color
             };
         }).filter(d => d.value > 0);
 
@@ -85,45 +89,25 @@ export default function ConsumptionChart({ rooms }: ConsumptionChartProps) {
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
               <Tooltip
-                cursor={false}
-                content={<ChartTooltipContent hideLabel nameKey="name" />}
+                cursor={true}
+                content={<ChartTooltipContent 
+                    hideLabel 
+                    nameKey="name"
+                    formatter={(value, name) => (
+                        <div className="flex flex-col">
+                            <span className="font-bold">{name}</span>
+                            <span>{value.toLocaleString('pt-BR')} kWh</span>
+                        </div>
+                    )}
+                />}
               />
               <Pie
                 data={data}
                 dataKey="value"
                 nameKey="name"
                 innerRadius={60}
-                strokeWidth={5}
+                strokeWidth={2}
                 labelLine={false}
-                label={({
-                    cx,
-                    cy,
-                    midAngle,
-                    innerRadius,
-                    outerRadius,
-                    percent,
-                    index,
-                  }) => {
-                    const RADIAN = Math.PI / 180;
-                    const radius = innerRadius + (outerRadius - innerRadius) * 0.5;
-                    const x = cx + radius * Math.cos(-midAngle * RADIAN);
-                    const y = cy + radius * Math.sin(-midAngle * RADIAN);
-                    
-                    return (
-                        (percent * 100) > 5 ?
-                        <text
-                            x={x}
-                            y={y}
-                            fill="white"
-                            textAnchor={x > cx ? "start" : "end"}
-                            dominantBaseline="central"
-                            className="text-xs font-bold"
-                        >
-                            {`${(percent * 100).toFixed(0)}%`}
-                        </text>
-                        : null
-                    );
-                }}
               >
                 {data.map((entry, index) => (
                     <Cell key={`cell-${index}`} fill={entry.fill} />
