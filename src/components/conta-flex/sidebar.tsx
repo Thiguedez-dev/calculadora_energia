@@ -8,8 +8,10 @@ import { useToast } from "@/hooks/use-toast";
 import { Calculator, Loader2, AlertTriangle } from 'lucide-react';
 import SettingsAccordion from '@/components/conta-flex/settings-accordion';
 import ResultsDisplay from '@/components/conta-flex/results-display';
-import ConsumptionChart from '@/components/conta-flex/consumption-chart';
 import type { Settings, Results, Room, TariffFlag } from '@/app/page';
+import dynamic from 'next/dynamic';
+
+const ConsumptionChart = dynamic(() => import('@/components/conta-flex/consumption-chart'), { ssr: false });
 
 interface SidebarProps {
     settings: Settings;
