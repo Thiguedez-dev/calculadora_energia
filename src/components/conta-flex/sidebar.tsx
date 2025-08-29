@@ -8,6 +8,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Calculator, Loader2, AlertTriangle } from 'lucide-react';
 import SettingsAccordion from '@/components/conta-flex/settings-accordion';
 import ResultsDisplay from '@/components/conta-flex/results-display';
+import ConsumptionChart from '@/components/conta-flex/consumption-chart';
 import type { Settings, Results, Room, TariffFlag } from '@/app/page';
 
 interface SidebarProps {
@@ -99,8 +100,10 @@ export default function Sidebar({ settings, onSettingsChange, results, setResult
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
+                className="space-y-6"
                 >
-                <ResultsDisplay results={results} />
+                  <ResultsDisplay results={results} />
+                  <ConsumptionChart rooms={rooms} />
                 </motion.div>
             )}
         </aside>
