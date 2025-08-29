@@ -27,11 +27,13 @@ export interface Room {
   gridArea: string;
 }
 
+export type TariffFlag = 'verde' | 'amarela' | 'vermelha1' | 'vermelha2' | 'escassez_hidrica';
+
 export interface Settings {
   tariff: string;
   tax: string;
   fixedFee: string;
-  tariffFlag: 'verde' | 'amarela' | 'vermelha1' | 'vermelha2' | 'escassez_hidrica';
+  tariffFlag: TariffFlag;
 }
 
 export interface Results {
@@ -100,6 +102,14 @@ export const iconMap: { [key: string]: React.ElementType } = {
   CarFront,
 };
 
+export const tariffFlagValues: Record<TariffFlag, number> = {
+    verde: 0.75, // Assuming a base for green, can be adjusted
+    amarela: 0.01897,
+    vermelha1: 0.04869,
+    vermelha2: 0.07694,
+    escassez_hidrica: 0.14200
+};
+
 export default function Home() {
   const [rooms, setRooms] = useState<Room[]>(initialRooms);
   const [settings, setSettings] = useState<Settings>({ tariff: '0.75', tax: '0', fixedFee: '0', tariffFlag: 'verde' });
@@ -108,8 +118,15 @@ export default function Home() {
   const { toast } = useToast();
 
   const handleSettingsChange = (field: keyof Settings, value: string) => {
-    setSettings(prev => ({ ...prev, [field]: value as any }));
+    if (field === 'tariffFlag') {
+      const newFlag = value as TariffFlag;
+      const newTariff = (tariffFlagValues[newFlag] || 0).toString().replace('.', ',');
+      setSettings(prev => ({ ...prev, tariffFlag: newFlag, tariff: newTariff }));
+    } else {
+      setSettings(prev => ({ ...prev, [field]: value }));
+    }
   };
+  
 
   const handleApplianceChange = (roomId: string, applianceId: string, field: keyof Appliance, value: string | boolean) => {
     setRooms(prevRooms => prevRooms.map(room => {
@@ -197,10 +214,9 @@ export default function Home() {
           results={results}
           setResults={setResults}
           rooms={rooms}
+          tariffFlagValues={tariffFlagValues}
         />
       </div>
     </div>
   );
 }
-
-    

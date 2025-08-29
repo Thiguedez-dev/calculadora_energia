@@ -8,7 +8,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Calculator, Loader2, AlertTriangle } from 'lucide-react';
 import SettingsAccordion from '@/components/conta-flex/settings-accordion';
 import ResultsDisplay from '@/components/conta-flex/results-display';
-import type { Settings, Results, Room } from '@/app/page';
+import type { Settings, Results, Room, TariffFlag } from '@/app/page';
 
 interface SidebarProps {
     settings: Settings;
@@ -16,17 +16,10 @@ interface SidebarProps {
     results: Results | null;
     setResults: (results: Results | null) => void;
     rooms: Room[];
+    tariffFlagValues: Record<TariffFlag, number>;
 }
 
-const tariffFlagValues = {
-    verde: 0,
-    amarela: 0.01897,
-    vermelha1: 0.04869,
-    vermelha2: 0.07694,
-    escassez_hidrica: 0.14200
-};
-
-export default function Sidebar({ settings, onSettingsChange, results, setResults, rooms }: SidebarProps) {
+export default function Sidebar({ settings, onSettingsChange, results, setResults, rooms, tariffFlagValues }: SidebarProps) {
     const [isCalculating, setIsCalculating] = useState(false);
     const { toast } = useToast();
 
@@ -37,8 +30,13 @@ export default function Sidebar({ settings, onSettingsChange, results, setResult
         const tariff = parseFloat(settings.tariff.replace(',', '.'));
         const tax = parseFloat(settings.tax.replace(',', '.'));
         const fixedFee = parseFloat(settings.fixedFee.replace(',', '.'));
-        const tariffFlagValue = tariffFlagValues[settings.tariffFlag] || 0;
         
+        // The base tariff now IS the flag value, so we don't need to add it again.
+        // If the logic were "base + flag", the calculation would be:
+        // const tariffFlagValue = tariffFlagValues[settings.tariffFlag] || 0;
+        // const effectiveTariff = tariff + tariffFlagValue;
+        const effectiveTariff = tariff;
+
         if (isNaN(tariff) || isNaN(tax) || isNaN(fixedFee)) {
           toast({
             variant: "destructive",
@@ -63,7 +61,6 @@ export default function Sidebar({ settings, onSettingsChange, results, setResult
           }
         }
 
-        const effectiveTariff = tariff + tariffFlagValue;
         const costWithTariff = totalKwh * effectiveTariff;
         const costWithTax = costWithTariff * (1 + tax / 100);
         const totalCost = costWithTax + fixedFee;
@@ -111,5 +108,3 @@ export default function Sidebar({ settings, onSettingsChange, results, setResult
         </aside>
     );
 }
-
-    
