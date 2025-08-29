@@ -108,7 +108,8 @@ export default function Home() {
   const [settings, setSettings] = useState<Settings>({ tariff: '0.75', tax: '0', fixedFee: '0' });
   const [results, setResults] = useState<Results | null>(null);
   const [isCalculating, setIsCalculating] = useState(false);
-  const [selectedRoom, setSelectedRoom] = useState<Room | null>(null);
+  const [selectedRoomId, setSelectedRoomId] = useState<string | null>(null);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
   const { toast } = useToast();
 
   const handleSettingsChange = (field: keyof Settings, value: string) => {
@@ -116,20 +117,15 @@ export default function Home() {
   };
 
   const handleApplianceChange = (roomId: string, applianceId: string, field: keyof Appliance, value: string | boolean) => {
-    const updateRooms = (prevRooms: Room[]) => prevRooms.map(room => {
+    setRooms(prevRooms => prevRooms.map(room => {
       if (room.id === roomId) {
         const updatedAppliances = room.appliances.map(app =>
           app.id === applianceId ? { ...app, [field]: value } : app
         );
-        const updatedRoom = { ...room, appliances: updatedAppliances };
-        if (selectedRoom?.id === roomId) {
-          setSelectedRoom(updatedRoom);
-        }
-        return updatedRoom;
+        return { ...room, appliances: updatedAppliances };
       }
       return room;
-    });
-    setRooms(updateRooms);
+    }));
   };
   
   const addAppliance = (roomId: string) => {
@@ -142,33 +138,23 @@ export default function Home() {
       selected: true,
       isAiLoading: false
     };
-    const updateRooms = (prevRooms: Room[]) => prevRooms.map(room => {
+     setRooms(prevRooms => prevRooms.map(room => {
         if (room.id === roomId) {
-          const updatedRoom = { ...room, appliances: [...room.appliances, newAppliance] };
-          if (selectedRoom?.id === roomId) {
-            setSelectedRoom(updatedRoom);
-          }
-          return updatedRoom;
+          return { ...room, appliances: [...room.appliances, newAppliance] };
         }
         return room;
       }
-    );
-     setRooms(updateRooms);
+    ));
   };
 
   const removeAppliance = (roomId: string, applianceId: string) => {
-    const updateRooms = (prevRooms: Room[]) => prevRooms.map(room => {
+    setRooms(prevRooms => prevRooms.map(room => {
         if (room.id === roomId) {
             const updatedAppliances = room.appliances.filter(app => app.id !== applianceId);
-            const updatedRoom = { ...room, appliances: updatedAppliances };
-            if (selectedRoom?.id === roomId) {
-              setSelectedRoom(updatedRoom);
-            }
-            return updatedRoom;
+            return { ...room, appliances: updatedAppliances };
         }
         return room
-    });
-    setRooms(updateRooms);
+    }));
   };
 
   const handleAiSuggest = async (roomId: string, applianceId: string, applianceName: string) => {
@@ -244,9 +230,23 @@ export default function Home() {
     }, 1000); 
   };
   
+  const handleOpenDialog = (roomId: string) => {
+    setSelectedRoomId(roomId);
+    setIsDialogOpen(true);
+  }
+
+  const handleDialogClose = (open: boolean) => {
+    if (!open) {
+      setSelectedRoomId(null);
+    }
+    setIsDialogOpen(open);
+  }
+
+  const selectedRoom = rooms.find(r => r.id === selectedRoomId);
+
   const FloorPlan = () => (
     <div className="flex-1 p-4 md:p-8 grid place-items-center">
-       <Dialog onOpenChange={(open) => !open && setSelectedRoom(null)}>
+       <Dialog open={isDialogOpen} onOpenChange={handleDialogClose}>
         <div 
             className="grid aspect-[9/16] w-full max-w-sm grid-cols-[1fr_2fr_1fr] grid-rows-[2fr_1fr_1fr_1fr_1.5fr] gap-1"
             style={{
@@ -267,7 +267,7 @@ export default function Home() {
                             style={{ gridArea: room.gridArea }}
                             className={`flex flex-col items-center justify-center rounded-lg p-2 text-center transition-all hover:bg-primary/10 border-2 border-dashed
                                 ${room.gridArea.includes('corredor') ? 'bg-muted/50' : 'bg-card'}`}
-                            onClick={() => setSelectedRoom(room)}
+                            onClick={() => handleOpenDialog(room.id)}
                             whileHover={{ scale: 1.05 }}
                             whileTap={{ scale: 0.95 }}
                         >
