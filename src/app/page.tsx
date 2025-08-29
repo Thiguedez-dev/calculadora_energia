@@ -44,21 +44,19 @@ export interface Results {
 const initialRooms: Room[] = [
     {
       id: 'room-1', name: 'Quarto 1', icon: 'Bed', appliances: [
-        { id: 'app-1-1', name: 'Luz', power: '15', hoursPerDay: '4', daysPerMonth: '30', selected: true, isAiLoading: false },
+        { id: 'app-1-1', name: 'Luz', power: '10', hoursPerDay: '2', daysPerMonth: '30', selected: true, isAiLoading: false },
         { id: 'app-1-2', name: 'Ar Condicionado', power: '1000', hoursPerDay: '8', daysPerMonth: '20', selected: true, isAiLoading: false },
-        { id: 'app-1-3', name: 'Carregador de Celular', power: '5', hoursPerDay: '8', daysPerMonth: '30', selected: true, isAiLoading: false },
       ], gridArea: 'quarto1'
     },
     {
       id: 'room-2', name: 'Quarto 2', icon: 'Bed', appliances: [
-        { id: 'app-2-1', name: 'Luz', power: '15', hoursPerDay: '4', daysPerMonth: '30', selected: true, isAiLoading: false },
-        { id: 'app-2-2', name: 'Computador', power: '300', hoursPerDay: '6', daysPerMonth: '25', selected: true, isAiLoading: false },
-        { id: 'app-2-3', name: 'Carregador de Celular', power: '5', hoursPerDay: '8', daysPerMonth: '30', selected: true, isAiLoading: false },
+        { id:- 'app-2-1', name: 'Luz', power: '10', hoursPerDay: '1', daysPerMonth: '30', selected: true, isAiLoading: false },
+        { id: 'app-2-2', name: 'Ventilador', power: '100', hoursPerDay: '7', daysPerMonth: '25', selected: true, isAiLoading: false },
       ], gridArea: 'quarto2'
     },
     {
       id: 'room-3', name: 'Banheiro', icon: 'ShowerHead', appliances: [
-        { id: 'app-3-1', name: 'Luz', power: '10', hoursPerDay: '2', daysPerMonth: '30', selected: true, isAiLoading: false },
+        { id: 'app-3-1', name: 'Luz', power: '10', hoursPerDay: '3', daysPerMonth: '30', selected: true, isAiLoading: false },
         { id: 'app-3-2', name: 'Chuveiro Elétrico', power: '5500', hoursPerDay: '0.5', daysPerMonth: '30', selected: true, isAiLoading: false },
       ], gridArea: 'banheiro'
     },
@@ -71,24 +69,23 @@ const initialRooms: Room[] = [
     },
     {
       id: 'room-5', name: 'Garagem', icon: 'CarFront', appliances: [
-        { id: 'app-5-1', name: 'Luz', power: '15', hoursPerDay: '1', daysPerMonth: '30', selected: true, isAiLoading: false },
+        { id: 'app-5-1', name: 'Luz', power: '10', hoursPerDay: '0.5', daysPerMonth: '10', selected: true, isAiLoading: false },
       ], gridArea: 'garagem'
     },
     {
       id: 'room-6', name: 'Sala', icon: 'Tv2', appliances: [
-        { id: 'app-6-1', name: 'Luz', power: '15', hoursPerDay: '6', daysPerMonth: '30', selected: true, isAiLoading: false },
-        { id: 'app-6-2', name: 'TV', power: '200', hoursPerDay: '5', daysPerMonth: '28', selected: true, isAiLoading: false },
-        { id: 'app-6-3', name: 'Video Game', power: '150', hoursPerDay: '2', daysPerMonth: '15', selected: true, isAiLoading: false },
+        { id: 'app-6-1', name: 'Luz', power: '10', hoursPerDay: '1', daysPerMonth: '30', selected: true, isAiLoading: false },
+        { id: 'app-6-2', name: 'TV', power: '200', hoursPerDay: '7', daysPerMonth: '20', selected: true, isAiLoading: false },
       ], gridArea: 'sala'
     },
     {
       id: 'room-7', name: 'Corredor Fora', icon: 'HomeIcon', appliances: [
-        { id: 'app-7-1', name: 'Luz', power: '10', hoursPerDay: '5', daysPerMonth: '30', selected: true, isAiLoading: false },
+        { id: 'app-7-1', name: 'Luz', power: '10', hoursPerDay: '2', daysPerMonth: '30', selected: true, isAiLoading: false },
       ], gridArea: 'corredorFora'
     },
     {
       id: 'room-8', name: 'Corredor', icon: 'HomeIcon', appliances: [
-        { id: 'app-8-1', name: 'Luz', power: '10', hoursPerDay: '5', daysPerMonth: '30', selected: true, isAiLoading: false },
+        { id: 'app-8-1', name: 'Luz', power: '10', hoursPerDay: '1', daysPerMonth: '15', selected: true, isAiLoading: false },
       ], gridArea: 'corredor'
     },
   ];
