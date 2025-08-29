@@ -1,15 +1,9 @@
+
 "use client"
 
 import type { FC } from 'react';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Settings as SettingsIcon } from 'lucide-react';
 import type { Settings } from '@/app/page';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
 
@@ -35,15 +29,19 @@ const SettingsAccordion: FC<SettingsAccordionProps> = ({ settings, onSettingsCha
         </div>
         <div className="space-y-2">
             <Label htmlFor="bandeira">Bandeira Tarifária</Label>
-            <Select defaultValue="verde">
+            <Select 
+              value={settings.tariffFlag} 
+              onValueChange={(value) => onSettingsChange('tariffFlag', value)}
+            >
                 <SelectTrigger id="bandeira">
                     <SelectValue placeholder="Selecione a bandeira" />
                 </SelectTrigger>
                 <SelectContent>
                     <SelectItem value="verde">Bandeira Verde</SelectItem>
                     <SelectItem value="amarela">Bandeira Amarela</SelectItem>
-                    <SelectItem value="vermelha1">Bandeira Vermelha 1</SelectItem>
-                    <SelectItem value="vermelha2">Bandeira Vermelha 2</SelectItem>
+                    <SelectItem value="vermelha1">Bandeira Vermelha Patamar 1</SelectItem>
+                    <SelectItem value="vermelha2">Bandeira Vermelha Patamar 2</SelectItem>
+                    <SelectItem value="escassez_hidrica">Bandeira Escassez Hídrica</SelectItem>
                 </SelectContent>
             </Select>
         </div>

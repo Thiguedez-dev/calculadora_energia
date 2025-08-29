@@ -31,6 +31,7 @@ export interface Settings {
   tariff: string;
   tax: string;
   fixedFee: string;
+  tariffFlag: 'verde' | 'amarela' | 'vermelha1' | 'vermelha2' | 'escassez_hidrica';
 }
 
 export interface Results {
@@ -101,13 +102,13 @@ export const iconMap: { [key: string]: React.ElementType } = {
 
 export default function Home() {
   const [rooms, setRooms] = useState<Room[]>(initialRooms);
-  const [settings, setSettings] = useState<Settings>({ tariff: '0.75', tax: '0', fixedFee: '0' });
+  const [settings, setSettings] = useState<Settings>({ tariff: '0.75', tax: '0', fixedFee: '0', tariffFlag: 'verde' });
   const [results, setResults] = useState<Results | null>(null);
   
   const { toast } = useToast();
 
   const handleSettingsChange = (field: keyof Settings, value: string) => {
-    setSettings(prev => ({ ...prev, [field]: value }));
+    setSettings(prev => ({ ...prev, [field]: value as any }));
   };
 
   const handleApplianceChange = (roomId: string, applianceId: string, field: keyof Appliance, value: string | boolean) => {
@@ -201,3 +202,5 @@ export default function Home() {
     </div>
   );
 }
+
+    

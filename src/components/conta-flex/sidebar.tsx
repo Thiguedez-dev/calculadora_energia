@@ -18,6 +18,14 @@ interface SidebarProps {
     rooms: Room[];
 }
 
+const tariffFlagValues = {
+    verde: 0,
+    amarela: 0.01897,
+    vermelha1: 0.04869,
+    vermelha2: 0.07694,
+    escassez_hidrica: 0.14200
+};
+
 export default function Sidebar({ settings, onSettingsChange, results, setResults, rooms }: SidebarProps) {
     const [isCalculating, setIsCalculating] = useState(false);
     const { toast } = useToast();
@@ -29,6 +37,7 @@ export default function Sidebar({ settings, onSettingsChange, results, setResult
         const tariff = parseFloat(settings.tariff.replace(',', '.'));
         const tax = parseFloat(settings.tax.replace(',', '.'));
         const fixedFee = parseFloat(settings.fixedFee.replace(',', '.'));
+        const tariffFlagValue = tariffFlagValues[settings.tariffFlag] || 0;
         
         if (isNaN(tariff) || isNaN(tax) || isNaN(fixedFee)) {
           toast({
@@ -54,7 +63,8 @@ export default function Sidebar({ settings, onSettingsChange, results, setResult
           }
         }
 
-        const costWithTariff = totalKwh * tariff;
+        const effectiveTariff = tariff + tariffFlagValue;
+        const costWithTariff = totalKwh * effectiveTariff;
         const costWithTax = costWithTariff * (1 + tax / 100);
         const totalCost = costWithTax + fixedFee;
 
@@ -101,3 +111,5 @@ export default function Sidebar({ settings, onSettingsChange, results, setResult
         </aside>
     );
 }
+
+    
