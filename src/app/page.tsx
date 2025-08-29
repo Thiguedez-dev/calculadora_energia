@@ -42,40 +42,47 @@ export interface Results {
 }
 
 const initialRooms: Room[] = [
-  {
-    id: 'room-1', name: 'Sala de Estar', icon: 'Tv2', appliances: [
-      { id: 'app-1-1', name: 'Luz', power: '15', hoursPerDay: '6', daysPerMonth: '30', selected: true, isAiLoading: false },
-      { id: 'app-1-2', name: 'TV', power: '200', hoursPerDay: '5', daysPerMonth: '28', selected: true, isAiLoading: false },
-    ]
-  },
-  {
-    id: 'room-2', name: 'Quarto', icon: 'Bed', appliances: [
-      { id: 'app-2-1', name: 'Luz', power: '15', hoursPerDay: '4', daysPerMonth: '30', selected: true, isAiLoading: false },
-      { id: 'app-2-2', name: 'Ar Condicionado', power: '1000', hoursPerDay: '8', daysPerMonth: '20', selected: true, isAiLoading: false },
-    ]
-  },
-  {
-    id: 'room-3', name: 'Thiago Lopes', icon: 'Grid', appliances: []
-  },
-  {
-    id: 'room-4', name: 'Cozinha', icon: 'ChefHat', appliances: [
-      { id: 'app-4-1', name: 'Luz', power: '20', hoursPerDay: '8', daysPerMonth: '30', selected: true, isAiLoading: false },
-      { id: 'app-4-2', name: 'Geladeira', power: '150', hoursPerDay: '24', daysPerMonth: '30', selected: true, isAiLoading: false },
-      { id: 'app-4-3', name: 'Fogão Elétrico', power: '1200', hoursPerDay: '1', daysPerMonth: '30', selected: true, isAiLoading: false },
-    ]
-  },
-  {
-    id: 'room-5', name: 'Banheiro', icon: 'ShowerHead', appliances: [
-      { id: 'app-5-1', name: 'Luz', power: '10', hoursPerDay: '2', daysPerMonth: '30', selected: true, isAiLoading: false },
-      { id: 'app-5-2', name: 'Chuveiro Elétrico', power: '5500', hoursPerDay: '0.5', daysPerMonth: '30', selected: true, isAiLoading: false },
-    ]
-  },
-  {
-    id: 'room-6', name: 'Área de Serviço', icon: 'WashingMachine', appliances: [
-       { id: 'app-6-1', name: 'Máquina de Lavar', power: '500', hoursPerDay: '1', daysPerMonth: '8', selected: true, isAiLoading: false },
-    ]
-  },
-];
+    {
+      id: 'room-1', name: 'Sala de TV', icon: 'Tv2', appliances: [
+        { id: 'app-1-1', name: 'Luz', power: '15', hoursPerDay: '6', daysPerMonth: '30', selected: true, isAiLoading: false },
+        { id: 'app-1-2', name: 'TV', power: '200', hoursPerDay: '5', daysPerMonth: '28', selected: true, isAiLoading: false },
+        { id: 'app-1-3', name: 'Video Game', power: '150', hoursPerDay: '2', daysPerMonth: '15', selected: true, isAiLoading: false },
+      ]
+    },
+    {
+      id: 'room-2', name: 'Banheiro', icon: 'ShowerHead', appliances: [
+        { id: 'app-2-1', name: 'Luz', power: '10', hoursPerDay: '2', daysPerMonth: '30', selected: true, isAiLoading: false },
+        { id: 'app-2-2', name: 'Chuveiro Elétrico', power: '5500', hoursPerDay: '0.5', daysPerMonth: '30', selected: true, isAiLoading: false },
+      ]
+    },
+    {
+      id: 'room-3', name: 'Quarto 1', icon: 'Bed', appliances: [
+        { id: 'app-3-1', name: 'Luz', power: '15', hoursPerDay: '4', daysPerMonth: '30', selected: true, isAiLoading: false },
+        { id: 'app-3-2', name: 'Ar Condicionado', power: '1000', hoursPerDay: '8', daysPerMonth: '20', selected: true, isAiLoading: false },
+        { id: 'app-3-3', name: 'Carregador de Celular', power: '5', hoursPerDay: '8', daysPerMonth: '30', selected: true, isAiLoading: false },
+      ]
+    },
+    {
+        id: 'room-4', name: 'Quarto 2', icon: 'Bed', appliances: [
+          { id: 'app-4-1', name: 'Luz', power: '15', hoursPerDay: '4', daysPerMonth: '30', selected: true, isAiLoading: false },
+          { id: 'app-4-2', name: 'Computador', power: '300', hoursPerDay: '6', daysPerMonth: '25', selected: true, isAiLoading: false },
+          { id: 'app-4-3', name: 'Carregador de Celular', power: '5', hoursPerDay: '8', daysPerMonth: '30', selected: true, isAiLoading: false },
+        ]
+    },
+    {
+      id: 'room-5', name: 'Cozinha', icon: 'ChefHat', appliances: [
+        { id: 'app-5-1', name: 'Luz', power: '20', hoursPerDay: '8', daysPerMonth: '30', selected: true, isAiLoading: false },
+        { id: 'app-5-2', name: 'Geladeira', power: '150', hoursPerDay: '24', daysPerMonth: '30', selected: true, isAiLoading: false },
+        { id: 'app-5-3', name: 'Micro-ondas', power: '1200', hoursPerDay: '0.25', daysPerMonth: '30', selected: true, isAiLoading: false },
+        { id: 'app-5-4', name: 'Máquina de Lavar Louça', power: '1500', hoursPerDay: '1', daysPerMonth: '10', selected: true, isAiLoading: false },
+      ]
+    },
+    {
+      id: 'room-6', name: 'Corredor', icon: 'Home', appliances: [
+         { id: 'app-6-1', name: 'Luz', power: '10', hoursPerDay: '5', daysPerMonth: '30', selected: true, isAiLoading: false },
+      ]
+    },
+  ];
 
 
 export default function Home() {
@@ -293,6 +300,5 @@ export default function Home() {
     </div>
   );
 }
-
 
     
