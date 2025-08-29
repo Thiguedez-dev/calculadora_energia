@@ -12,6 +12,7 @@ import type { Settings, Results, Room, TariffFlag } from '@/app/page';
 import dynamic from 'next/dynamic';
 
 const ConsumptionChart = dynamic(() => import('@/components/conta-flex/consumption-chart'), { ssr: false });
+const ConsumptionBarChart = dynamic(() => import('@/components/conta-flex/consumption-bar-chart'), { ssr: false });
 
 interface SidebarProps {
     settings: Settings;
@@ -106,6 +107,7 @@ export default function Sidebar({ settings, onSettingsChange, results, setResult
                 >
                   <ResultsDisplay results={results} />
                   <ConsumptionChart rooms={rooms} />
+                  <ConsumptionBarChart rooms={rooms} />
                 </motion.div>
             )}
         </aside>
