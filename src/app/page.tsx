@@ -4,7 +4,7 @@
 import { useState } from 'react';
 import { useToast } from "@/hooks/use-toast";
 import { suggestPowerConsumption, type SuggestPowerConsumptionInput } from '@/ai/flows/suggest-power-consumption';
-import { Bed, ChefHat, Home as HomeIcon, ShowerHead, Tv2, CarFront } from 'lucide-react';
+import { Bed, ChefHat, HomeIcon, ShowerHead, Tv2, CarFront } from 'lucide-react';
 import AppHeader from '@/components/conta-flex/header';
 import FloorPlan from '@/components/conta-flex/floor-plan';
 import Sidebar from '@/components/conta-flex/sidebar';
@@ -103,7 +103,7 @@ export const iconMap: { [key: string]: React.ElementType } = {
 };
 
 export const tariffFlagValues: Record<TariffFlag, number> = {
-    verde: 0,
+    verde: 0.000,
     amarela: 0.01897,
     vermelha1: 0.04869,
     vermelha2: 0.07694,
@@ -194,7 +194,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background font-body text-foreground">
       <AppHeader />
-      <div className="flex flex-col md:flex-row" style={{ height: 'calc(100vh - 85px)'}}>
+      <div className="flex flex-col md:flex-row">
         <FloorPlan 
           rooms={rooms}
           iconMap={iconMap}
@@ -203,14 +203,18 @@ export default function Home() {
           onRemoveAppliance={removeAppliance}
           onAiSuggest={handleAiSuggest}
         />
-        <Sidebar 
-          settings={settings}
-          onSettingsChange={handleSettingsChange}
-          results={results}
-          setResults={setResults}
-          rooms={rooms}
-          tariffFlagValues={tariffFlagValues}
-        />
+        <div className="w-full md:w-96 md:relative">
+          <div className="md:sticky md:top-0 md:h-screen md:overflow-y-auto">
+            <Sidebar 
+              settings={settings}
+              onSettingsChange={handleSettingsChange}
+              results={results}
+              setResults={setResults}
+              rooms={rooms}
+              tariffFlagValues={tariffFlagValues}
+            />
+          </div>
+        </div>
       </div>
     </div>
   );

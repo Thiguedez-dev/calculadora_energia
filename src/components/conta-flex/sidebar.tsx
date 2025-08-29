@@ -77,7 +77,7 @@ export default function Sidebar({ settings, onSettingsChange, results, setResult
     };
 
     return (
-        <aside className="w-full md:w-96 bg-card p-6 border-l flex flex-col gap-8 overflow-y-auto">
+        <aside className="w-full bg-card p-6 flex flex-col gap-8">
             <SettingsAccordion settings={settings} onSettingsChange={onSettingsChange} />
             
             <div className="text-center">
