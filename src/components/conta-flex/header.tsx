@@ -8,7 +8,7 @@ const AppHeader = () => (
       <div className="flex items-center justify-start space-x-3">
         <Zap className="h-8 w-8 text-primary" />
         <h1 className="text-3xl font-bold font-headline tracking-tight text-foreground">
-          EnergyWise
+          ContaFlex
         </h1>
       </div>
     </div>
