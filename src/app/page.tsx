@@ -1,15 +1,17 @@
+
 "use client";
 
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, Reorder } from 'framer-motion';
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { suggestPowerConsumption, type SuggestPowerConsumptionInput } from '@/ai/flows/suggest-power-consumption';
-import { Calculator, PlusCircle, AlertTriangle, Loader2 } from 'lucide-react';
+import { Calculator, PlusCircle, AlertTriangle, Loader2, LayoutGrid, List } from 'lucide-react';
 import AppHeader from '@/components/conta-flex/header';
 import SettingsAccordion from '@/components/conta-flex/settings-accordion';
 import RoomCard from '@/components/conta-flex/room-card';
 import ResultsDisplay from '@/components/conta-flex/results-display';
+import RoomGrid from '@/components/conta-flex/room-grid';
 
 export interface Appliance {
   id: string;
@@ -24,6 +26,7 @@ export interface Appliance {
 export interface Room {
   id: string;
   name: string;
+  icon: string;
   appliances: Appliance[];
 }
 
@@ -40,40 +43,36 @@ export interface Results {
 
 const initialRooms: Room[] = [
   {
-    id: 'room-1', name: 'Quarto 1', appliances: [
+    id: 'room-1', name: 'Sala de Estar', icon: 'Tv2', appliances: [
       { id: 'app-1-1', name: 'Luz', power: '15', hoursPerDay: '6', daysPerMonth: '30', selected: true, isAiLoading: false },
-      { id: 'app-1-2', name: 'Ar Condicionado', power: '1000', hoursPerDay: '8', daysPerMonth: '20', selected: true, isAiLoading: false },
+      { id: 'app-1-2', name: 'TV', power: '200', hoursPerDay: '5', daysPerMonth: '28', selected: true, isAiLoading: false },
     ]
   },
   {
-    id: 'room-2', name: 'Quarto 2', appliances: [
+    id: 'room-2', name: 'Quarto', icon: 'Bed', appliances: [
       { id: 'app-2-1', name: 'Luz', power: '15', hoursPerDay: '4', daysPerMonth: '30', selected: true, isAiLoading: false },
-      { id: 'app-2-2', name: 'Ventilador', power: '100', hoursPerDay: '8', daysPerMonth: '25', selected: true, isAiLoading: false },
+      { id: 'app-2-2', name: 'Ar Condicionado', power: '1000', hoursPerDay: '8', daysPerMonth: '20', selected: true, isAiLoading: false },
     ]
   },
   {
-    id: 'room-3', name: 'Banheiro', appliances: [
-      { id: 'app-3-1', name: 'Luz', power: '10', hoursPerDay: '2', daysPerMonth: '30', selected: true, isAiLoading: false },
-      { id: 'app-3-2', name: 'Chuveiro Elétrico', power: '5500', hoursPerDay: '0.5', daysPerMonth: '30', selected: true, isAiLoading: false },
-    ]
+    id: 'room-3', name: 'Thiago Lopes', icon: 'Grid', appliances: []
   },
   {
-    id: 'room-4', name: 'Cozinha', appliances: [
+    id: 'room-4', name: 'Cozinha', icon: 'ChefHat', appliances: [
       { id: 'app-4-1', name: 'Luz', power: '20', hoursPerDay: '8', daysPerMonth: '30', selected: true, isAiLoading: false },
       { id: 'app-4-2', name: 'Geladeira', power: '150', hoursPerDay: '24', daysPerMonth: '30', selected: true, isAiLoading: false },
       { id: 'app-4-3', name: 'Fogão Elétrico', power: '1200', hoursPerDay: '1', daysPerMonth: '30', selected: true, isAiLoading: false },
-      { id: 'app-4-4', name: 'Microondas', power: '1200', hoursPerDay: '0.25', daysPerMonth: '20', selected: true, isAiLoading: false },
     ]
   },
   {
-    id: 'room-5', name: 'Sala', appliances: [
-      { id: 'app-5-1', name: 'Luz', power: '15', hoursPerDay: '6', daysPerMonth: '30', selected: true, isAiLoading: false },
-      { id: 'app-5-2', name: 'TV', power: '200', hoursPerDay: '5', daysPerMonth: '28', selected: true, isAiLoading: false },
+    id: 'room-5', name: 'Banheiro', icon: 'ShowerHead', appliances: [
+      { id: 'app-5-1', name: 'Luz', power: '10', hoursPerDay: '2', daysPerMonth: '30', selected: true, isAiLoading: false },
+      { id: 'app-5-2', name: 'Chuveiro Elétrico', power: '5500', hoursPerDay: '0.5', daysPerMonth: '30', selected: true, isAiLoading: false },
     ]
   },
   {
-    id: 'room-6', name: 'Corredor', appliances: [
-      { id: 'app-6-1', name: 'Luz', power: '10', hoursPerDay: '10', daysPerMonth: '30', selected: true, isAiLoading: false },
+    id: 'room-6', name: 'Área de Serviço', icon: 'WashingMachine', appliances: [
+       { id: 'app-6-1', name: 'Máquina de Lavar', power: '500', hoursPerDay: '1', daysPerMonth: '8', selected: true, isAiLoading: false },
     ]
   },
 ];
@@ -81,9 +80,10 @@ const initialRooms: Room[] = [
 
 export default function Home() {
   const [rooms, setRooms] = useState<Room[]>(initialRooms);
-  const [settings, setSettings] = useState<Settings>({ tariff: '0.45379', tax: '14', fixedFee: '15.50' });
+  const [settings, setSettings] = useState<Settings>({ tariff: '0.75', tax: '0', fixedFee: '0' });
   const [results, setResults] = useState<Results | null>(null);
   const [isCalculating, setIsCalculating] = useState(false);
+  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const { toast } = useToast();
 
   const handleSettingsChange = (field: keyof Settings, value: string) => {
@@ -107,7 +107,8 @@ export default function Home() {
   const addRoom = () => {
     const newRoom: Room = {
       id: `room-${Date.now()}`,
-      name: `Novo Cômodo ${rooms.length + 1}`,
+      name: `Novo Cômodo`,
+      icon: 'Home',
       appliances: []
     };
     setRooms(prev => [...prev, newRoom]);
@@ -208,79 +209,90 @@ export default function Home() {
       if(resultsElement) {
         resultsElement.scrollIntoView({ behavior: 'smooth', block: 'start'});
       }
-    }, 1000); // Simulate calculation time for animation
+    }, 1000); 
   };
+  
+  const MainContent = () => (
+    <div className="flex-1 p-8 overflow-auto">
+      <div className="flex justify-between items-center mb-6">
+        <h2 className="text-2xl font-semibold">Planta da Casa</h2>
+        <div className="flex items-center gap-2">
+          <Button variant="outline" onClick={addRoom}>
+            <PlusCircle className="mr-2 h-4 w-4" />
+            Adicionar Cômodo
+          </Button>
+          <Button variant="ghost" size="icon" onClick={() => setViewMode(viewMode === 'grid' ? 'list' : 'grid')}>
+            {viewMode === 'grid' ? <List /> : <LayoutGrid />}
+          </Button>
+        </div>
+      </div>
+
+      {viewMode === 'grid' ? (
+        <RoomGrid rooms={rooms} setRooms={setRooms} onRemoveRoom={removeRoom} />
+      ) : (
+        <div className="space-y-6">
+          <Reorder.Group axis="y" values={rooms} onReorder={setRooms} className="space-y-4">
+            {rooms.map(room => (
+              <Reorder.Item key={room.id} value={room} dragListener={false}>
+                <RoomCard
+                  room={room}
+                  onApplianceChange={handleApplianceChange}
+                  onAddAppliance={addAppliance}
+                  onRemoveAppliance={removeAppliance}
+                  onRemoveRoom={removeRoom}
+                  onAiSuggest={handleAiSuggest}
+                />
+              </Reorder.Item>
+            ))}
+          </Reorder.Group>
+        </div>
+      )}
+    </div>
+  );
+
+  const Sidebar = () => (
+    <aside className="w-full md:w-96 bg-card p-6 border-l flex flex-col gap-8">
+      <SettingsAccordion settings={settings} onSettingsChange={handleSettingsChange} />
+      
+      <div className="text-center">
+        <Button size="lg" onClick={handleCalculate} disabled={isCalculating} className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold shadow-lg transition-transform transform hover:scale-105 w-full">
+          {isCalculating ? (
+            <>
+              <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+              Calculando...
+            </>
+          ) : (
+            <>
+              <Calculator className="mr-2" />
+              Calcular Custo
+            </>
+          )}
+        </Button>
+      </div>
+
+      {results && (
+        <motion.div
+          id="results-section"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+        >
+          <ResultsDisplay results={results} />
+        </motion.div>
+      )}
+    </aside>
+  );
 
   return (
-    <div className="min-h-screen bg-background font-body">
+    <div className="min-h-screen bg-background font-body text-foreground">
       <AppHeader />
-      <main className="container mx-auto p-4 md:p-8">
-        <div className="max-w-4xl mx-auto space-y-8">
-          
-          <SettingsAccordion settings={settings} onSettingsChange={handleSettingsChange} />
-
-          <div className="space-y-6">
-            <AnimatePresence>
-              {rooms.map(room => (
-                <motion.div
-                  key={room.id}
-                  layout
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, x: -50 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <RoomCard
-                    room={room}
-                    onApplianceChange={handleApplianceChange}
-                    onAddAppliance={addAppliance}
-                    onRemoveAppliance={removeAppliance}
-                    onRemoveRoom={removeRoom}
-                    onAiSuggest={handleAiSuggest}
-                  />
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </div>
-          
-          <div className="flex justify-start">
-            <Button variant="outline" onClick={addRoom}>
-              <PlusCircle className="mr-2" />
-              Adicionar Cômodo
-            </Button>
-          </div>
-
-          <div className="text-center pt-4">
-            <Button size="lg" onClick={handleCalculate} disabled={isCalculating} className="bg-accent hover:bg-accent/90 text-accent-foreground font-bold shadow-lg transition-transform transform hover:scale-105">
-              {isCalculating ? (
-                <>
-                  <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-                  Calculando...
-                </>
-              ) : (
-                <>
-                  <Calculator className="mr-2" />
-                  Calcular Custo Estimado
-                </>
-              )}
-            </Button>
-          </div>
-          
-          <AnimatePresence>
-            {results && (
-              <motion.div
-                id="results-section"
-                initial={{ opacity: 0, y: 50 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -50 }}
-                transition={{ duration: 0.5, ease: 'easeOut' }}
-              >
-                <ResultsDisplay results={results} />
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-      </main>
+      <div className="flex flex-col md:flex-row" style={{ height: 'calc(100vh - 85px)'}}>
+        <MainContent />
+        <Sidebar />
+      </div>
     </div>
   );
 }
+
+
+    

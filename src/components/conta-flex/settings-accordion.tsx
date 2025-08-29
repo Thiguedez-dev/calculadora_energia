@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Settings as SettingsIcon } from 'lucide-react';
 import type { Settings } from '@/app/page';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
 
 interface SettingsAccordionProps {
   settings: Settings;
@@ -19,51 +20,58 @@ interface SettingsAccordionProps {
 
 const SettingsAccordion: FC<SettingsAccordionProps> = ({ settings, onSettingsChange }) => {
   return (
-    <Accordion type="single" collapsible className="w-full bg-card rounded-lg border shadow-sm" defaultValue="item-1">
-      <AccordionItem value="item-1" className="border-b-0">
-        <AccordionTrigger className="px-6 py-4 text-lg font-medium hover:no-underline">
-          <div className="flex items-center gap-3">
-            <SettingsIcon className="h-6 w-6 text-primary" />
-            Configurações da Conta
-          </div>
-        </AccordionTrigger>
-        <AccordionContent className="px-6 pb-6 pt-0">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="space-y-2">
-              <Label htmlFor="tariff">Tarifa (R$ por kWh)</Label>
-              <Input
-                id="tariff"
-                type="text"
-                value={settings.tariff}
-                onChange={(e) => onSettingsChange('tariff', e.target.value)}
-                placeholder="Ex: 0.45379"
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="tax">Impostos (%)</Label>
-              <Input
-                id="tax"
-                type="text"
-                value={settings.tax}
-                onChange={(e) => onSettingsChange('tax', e.target.value)}
-                placeholder="Ex: 14"
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="fixedFee">Taxa Fixa (R$)</Label>
-              <Input
-                id="fixedFee"
-                type="text"
-                value={settings.fixedFee}
-                onChange={(e) => onSettingsChange('fixedFee', e.target.value)}
-                placeholder="Ex: 15.50"
-              />
-            </div>
-          </div>
-        </AccordionContent>
-      </AccordionItem>
-    </Accordion>
+    <div className="space-y-4">
+      <h3 className="text-lg font-semibold">Configurações da Tarifa</h3>
+      <div className="grid grid-cols-2 gap-4">
+        <div className="space-y-2">
+          <Label htmlFor="tariff">Tarifa Base (R$/kWh)</Label>
+          <Input
+            id="tariff"
+            type="text"
+            value={settings.tariff}
+            onChange={(e) => onSettingsChange('tariff', e.target.value)}
+            placeholder="Ex: 0.75"
+          />
+        </div>
+        <div className="space-y-2">
+            <Label htmlFor="bandeira">Bandeira Tarifária</Label>
+            <Select defaultValue="verde">
+                <SelectTrigger id="bandeira">
+                    <SelectValue placeholder="Selecione a bandeira" />
+                </SelectTrigger>
+                <SelectContent>
+                    <SelectItem value="verde">Bandeira Verde</SelectItem>
+                    <SelectItem value="amarela">Bandeira Amarela</SelectItem>
+                    <SelectItem value="vermelha1">Bandeira Vermelha 1</SelectItem>
+                    <SelectItem value="vermelha2">Bandeira Vermelha 2</SelectItem>
+                </SelectContent>
+            </Select>
+        </div>
+      </div>
+       <div className="space-y-2">
+          <Label htmlFor="fixedFee">Taxa Fixa (R$)</Label>
+          <Input
+            id="fixedFee"
+            type="text"
+            value={settings.fixedFee}
+            onChange={(e) => onSettingsChange('fixedFee', e.target.value)}
+            placeholder="Ex: 15.50"
+          />
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="tax">Impostos (%)</Label>
+          <Input
+            id="tax"
+            type="text"
+            value={settings.tax}
+            onChange={(e) => onSettingsChange('tax', e.target.value)}
+            placeholder="Ex: 14"
+          />
+        </div>
+    </div>
   );
 };
 
 export default SettingsAccordion;
+
+    
