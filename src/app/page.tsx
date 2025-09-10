@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useToast } from "@/hooks/use-toast";
 import { suggestPowerConsumption, type SuggestPowerConsumptionInput } from '@/ai/flows/suggest-power-consumption';
 import { Bed, ChefHat, HomeIcon, ShowerHead, Tv2, CarFront } from 'lucide-react';
@@ -91,6 +91,13 @@ const initialRooms: Room[] = [
     },
   ];
 
+const initialSettings: Settings = { 
+  tariff: '0.45379', 
+  tax: '14', 
+  fixedFee: '15.50', 
+  tariffFlag: 'verde' 
+};
+
 export const iconMap: { [key: string]: React.ElementType } = {
   Bed,
   ChefHat,
@@ -111,10 +118,48 @@ export const tariffFlagValues: Record<TariffFlag, number> = {
 
 export default function Home() {
   const [rooms, setRooms] = useState<Room[]>(initialRooms);
-  const [settings, setSettings] = useState<Settings>({ tariff: '0.45379', tax: '14', fixedFee: '15.50', tariffFlag: 'verde' });
+  const [settings, setSettings] = useState<Settings>(initialSettings);
   const [results, setResults] = useState<Results | null>(null);
   
   const { toast } = useToast();
+  
+  useEffect(() => {
+    try {
+      const savedRooms = localStorage.getItem('contaflex_rooms');
+      const savedSettings = localStorage.getItem('contaflex_settings');
+
+      if (savedRooms) {
+        setRooms(JSON.parse(savedRooms));
+      }
+      if (savedSettings) {
+        setSettings(JSON.parse(savedSettings));
+      }
+    } catch (error) {
+      console.error("Failed to load data from localStorage", error);
+      toast({
+        variant: "destructive",
+        title: "Falha ao carregar dados",
+        description: "Não foi possível carregar suas configurações salvas.",
+      });
+    }
+  }, [toast]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('contaflex_rooms', JSON.stringify(rooms));
+    } catch (error) {
+       console.error("Failed to save rooms to localStorage", error);
+    }
+  }, [rooms]);
+
+  useEffect(() => {
+    try {
+       localStorage.setItem('contaflex_settings', JSON.stringify(settings));
+    } catch (error) {
+        console.error("Failed to save settings to localStorage", error);
+    }
+  }, [settings]);
+
 
   const handleSettingsChange = (field: keyof Settings, value: string) => {
     setSettings(prev => ({ ...prev, [field]: value }));
