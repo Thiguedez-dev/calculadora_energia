@@ -7,6 +7,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import RoomCard from '@/components/conta-flex/room-card';
 import type { Room, Appliance } from '@/app/page';
 import { Home as HomeIcon } from 'lucide-react';
+import type { SuggestEnergyTipsOutput } from '@/ai/flows/suggest-energy-tips';
 
 interface FloorPlanProps {
     rooms: Room[];
@@ -15,9 +16,10 @@ interface FloorPlanProps {
     onAddAppliance: (roomId: string) => void;
     onRemoveAppliance: (roomId: string, applianceId: string) => void;
     onAiSuggest: (roomId: string, applianceId: string, applianceName: string) => Promise<void>;
+    onEnergyTips: (room: Room) => Promise<SuggestEnergyTipsOutput>;
 }
 
-export default function FloorPlan({ rooms, iconMap, onApplianceChange, onAddAppliance, onRemoveAppliance, onAiSuggest }: FloorPlanProps) {
+export default function FloorPlan({ rooms, iconMap, onApplianceChange, onAddAppliance, onRemoveAppliance, onAiSuggest, onEnergyTips }: FloorPlanProps) {
   const [selectedRoomId, setSelectedRoomId] = useState<string | null>(null);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
@@ -83,6 +85,7 @@ export default function FloorPlan({ rooms, iconMap, onApplianceChange, onAddAppl
                         onRemoveAppliance={onRemoveAppliance}
                         onRemoveRoom={() => {}} // Not used in dialog
                         onAiSuggest={onAiSuggest}
+                        onEnergyTips={onEnergyTips}
                         isDialog={true}
                     />
                 </div>
