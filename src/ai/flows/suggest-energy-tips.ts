@@ -51,7 +51,7 @@ const prompt = ai.definePrompt({
     - {{name}} ({{power}}W)
     {{/each}}
 
-    Please provide a concise, markdown-formatted list of 2-3 practical and actionable energy-saving tips specific to these appliances and this room type.
+    Please provide a short, markdown-formatted list of practical and actionable energy-saving tips specific to these appliances and this room type.
     Focus on simple behavioral changes or low-cost solutions.
   `,
 });
