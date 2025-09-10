@@ -1,6 +1,8 @@
+
 "use client"
 
 import * as React from "react"
+import dynamic from 'next/dynamic';
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis, ResponsiveContainer, Tooltip, LabelList } from "recharts"
 
 import {
@@ -21,7 +23,7 @@ interface ConsumptionBarChartProps {
     rooms: Room[];
 }
 
-export default function ConsumptionBarChart({ rooms }: ConsumptionBarChartProps) {
+function ConsumptionBarChartComponent({ rooms }: ConsumptionBarChartProps) {
     const { data, chartConfig } = React.useMemo(() => {
         const chartConfig: ChartConfig = {
             kwh: {
@@ -109,3 +111,9 @@ export default function ConsumptionBarChart({ rooms }: ConsumptionBarChartProps)
     </Card>
   )
 }
+
+const ConsumptionBarChart = dynamic(() => Promise.resolve(ConsumptionBarChartComponent), {
+  ssr: false,
+});
+
+export default ConsumptionBarChart;

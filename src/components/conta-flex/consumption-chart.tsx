@@ -2,6 +2,7 @@
 "use client"
 
 import * as React from "react"
+import dynamic from 'next/dynamic';
 import { Pie, PieChart, ResponsiveContainer, Cell, Tooltip } from "recharts"
 
 import {
@@ -34,7 +35,7 @@ const COLORS = [
 ];
 
 
-export default function ConsumptionChart({ rooms }: ConsumptionChartProps) {
+function ConsumptionChartComponent({ rooms }: ConsumptionChartProps) {
     const { data, chartConfig } = React.useMemo(() => {
         const chartConfig: ChartConfig = {};
         const data = rooms.map((room, index) => {
@@ -120,3 +121,9 @@ export default function ConsumptionChart({ rooms }: ConsumptionChartProps) {
     </Card>
   )
 }
+
+const ConsumptionChart = dynamic(() => Promise.resolve(ConsumptionChartComponent), {
+  ssr: false,
+});
+
+export default ConsumptionChart;

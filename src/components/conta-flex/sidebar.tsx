@@ -9,10 +9,8 @@ import { Calculator, Loader2, AlertTriangle } from 'lucide-react';
 import SettingsAccordion from '@/components/conta-flex/settings-accordion';
 import ResultsDisplay from '@/components/conta-flex/results-display';
 import type { Settings, Results, Room, TariffFlag } from '@/app/page';
-import dynamic from 'next/dynamic';
-
-const ConsumptionChart = dynamic(() => import('@/components/conta-flex/consumption-chart'), { ssr: false });
-const ConsumptionBarChart = dynamic(() => import('@/components/conta-flex/consumption-bar-chart'), { ssr: false });
+import ConsumptionChart from '@/components/conta-flex/consumption-chart';
+import ConsumptionBarChart from '@/components/conta-flex/consumption-bar-chart';
 
 interface SidebarProps {
     settings: Settings;
