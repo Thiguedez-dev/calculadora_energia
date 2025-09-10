@@ -82,9 +82,9 @@ const initialRooms: Room[] = [
       ], gridArea: 'sala'
     },
     {
-      id: 'room-7', name: 'Corredor Fora', icon: 'HomeIcon', appliances: [
+      id: 'room-7', name: 'Corredor Externo', icon: 'HomeIcon', appliances: [
         { id: 'app-7-1', name: 'Luz', power: '10', hoursPerDay: '2', daysPerMonth: '30', selected: true, isAiLoading: false },
-      ], gridArea: 'corredorFora'
+      ], gridArea: 'corredorExterno'
     },
     {
       id: 'room-8', name: 'Corredor', icon: 'HomeIcon', appliances: [

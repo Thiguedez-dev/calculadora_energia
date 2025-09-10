@@ -42,11 +42,11 @@ export default function FloorPlan({ rooms, iconMap, onApplianceChange, onAddAppl
             className="grid aspect-[9/16] w-full max-w-sm grid-cols-[1fr_2fr_1fr] grid-rows-[2fr_1fr_1fr_1fr_1.5fr] gap-1"
             style={{
                 gridTemplateAreas: `
-                    "corredorFora quarto1 quarto1"
-                    "corredorFora quarto2 corredor"
-                    "corredorFora banheiro corredor"
-                    "corredorFora cozinha corredor"
-                    "corredorFora garagem sala"
+                    "corredorExterno quarto1 quarto1"
+                    "corredorExterno quarto2 corredor"
+                    "corredorExterno banheiro corredor"
+                    "corredorExterno cozinha corredor"
+                    "corredorExterno garagem sala"
                 `
             }}
         >
