@@ -231,7 +231,6 @@ export default function Home() {
           onAddAppliance={addAppliance}
           onRemoveAppliance={removeAppliance}
           onAiSuggest={handleAiSuggest}
-          onEnergyTips={handleEnergyTips}
         />
         <div className="w-full md:w-96 md:relative">
           <div className="md:sticky md:top-0 md:h-screen md:overflow-y-auto">
@@ -242,6 +241,7 @@ export default function Home() {
               setResults={setResults}
               rooms={rooms}
               tariffFlagValues={tariffFlagValues}
+              onEnergyTips={handleEnergyTips}
             />
           </div>
         </div>

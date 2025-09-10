@@ -11,6 +11,8 @@ import ResultsDisplay from '@/components/conta-flex/results-display';
 import type { Settings, Results, Room, TariffFlag } from '@/app/page';
 import ConsumptionChart from '@/components/conta-flex/consumption-chart';
 import ConsumptionBarChart from '@/components/conta-flex/consumption-bar-chart';
+import type { SuggestEnergyTipsOutput } from '@/ai/flows/suggest-energy-tips';
+import EnergyTipsDashboard from './energy-tips-dashboard';
 
 interface SidebarProps {
     settings: Settings;
@@ -19,9 +21,10 @@ interface SidebarProps {
     setResults: (results: Results | null) => void;
     rooms: Room[];
     tariffFlagValues: Record<TariffFlag, number>;
+    onEnergyTips: (room: Room) => Promise<SuggestEnergyTipsOutput>;
 }
 
-export default function Sidebar({ settings, onSettingsChange, results, setResults, rooms, tariffFlagValues }: SidebarProps) {
+export default function Sidebar({ settings, onSettingsChange, results, setResults, rooms, tariffFlagValues, onEnergyTips }: SidebarProps) {
     const [isCalculating, setIsCalculating] = useState(false);
     const { toast } = useToast();
 
@@ -106,6 +109,7 @@ export default function Sidebar({ settings, onSettingsChange, results, setResult
                   <ResultsDisplay results={results} />
                   <ConsumptionChart rooms={rooms} />
                   <ConsumptionBarChart rooms={rooms} />
+                  <EnergyTipsDashboard rooms={rooms} onEnergyTips={onEnergyTips} />
                 </motion.div>
             )}
         </aside>

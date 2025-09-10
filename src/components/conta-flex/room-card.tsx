@@ -9,9 +9,6 @@ import { PlusCircle, Trash2, Bed, ChefHat, Grid, Home as HomeIcon, ShowerHead, T
 import type { Room } from '@/app/page';
 import ApplianceItem from './appliance-item';
 import { cn } from '@/lib/utils';
-import EnergyTipsCard from './energy-tips-card';
-import type { SuggestEnergyTipsOutput } from '@/ai/flows/suggest-energy-tips';
-import { Separator } from '../ui/separator';
 
 interface RoomCardProps {
   room: Room;
@@ -20,7 +17,6 @@ interface RoomCardProps {
   onRemoveAppliance: (roomId: string, applianceId: string) => void;
   onRemoveRoom: (roomId: string) => void;
   onAiSuggest: (roomId: string, applianceId: string, applianceName: string) => Promise<void>;
-  onEnergyTips: (room: Room) => Promise<SuggestEnergyTipsOutput>;
   isDialog?: boolean;
 }
 
@@ -34,7 +30,7 @@ const iconMap: { [key: string]: React.ElementType } = {
   CarFront,
 };
 
-const RoomCard: FC<RoomCardProps> = ({ room, onApplianceChange, onAddAppliance, onRemoveAppliance, onRemoveRoom, onAiSuggest, onEnergyTips, isDialog = false }) => {
+const RoomCard: FC<RoomCardProps> = ({ room, onApplianceChange, onAddAppliance, onRemoveAppliance, onRemoveRoom, onAiSuggest, isDialog = false }) => {
   const Icon = iconMap[room.icon] || HomeIcon;
 
   const toggleSelectAll = () => {
@@ -105,13 +101,6 @@ const RoomCard: FC<RoomCardProps> = ({ room, onApplianceChange, onAddAppliance, 
             </div>
         </CardContent>
         </Card>
-        
-        {isDialog && (
-            <>
-                <Separator />
-                <EnergyTipsCard room={room} onEnergyTips={onEnergyTips} />
-            </>
-        )}
   </div>
   );
 };
