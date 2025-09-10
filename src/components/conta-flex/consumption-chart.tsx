@@ -62,7 +62,8 @@ function ConsumptionChartComponent({ rooms }: ConsumptionChartProps) {
                 value: parseFloat(totalKwh.toFixed(2)),
                 fill: color
             };
-        }).filter(d => d.value > 0);
+        }).filter(d => d.value > 0)
+        .sort((a, b) => a.value - b.value);
 
         return { data, chartConfig };
     }, [rooms]);
