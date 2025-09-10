@@ -1,39 +1,59 @@
 
 "use client";
 
-import { useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { Button } from '@/components/ui/button';
-import { Lightbulb, Loader2 } from 'lucide-react';
+import { Lightbulb } from 'lucide-react';
 import type { Room } from '@/app/page';
-import type { SuggestEnergyTipsOutput } from '@/ai/flows/suggest-energy-tips';
+
+const tipsByRoom: Record<string, string> = {
+    'Quarto 1': `
+**Ar Condicionado:**
+- Mantenha o filtro sempre limpo para evitar esforço extra do motor.
+- Use a função "sleep" ou timer" para desligar após algumas horas de uso.
+- Sempre que possível, troque por ventilador (que gasta quase 10x menos).
+- Mantenha portas e janelas fechadas quando estiver ligado.
+    `,
+    'Banheiro': `
+**Chuveiro Elétrico:**
+- Reduza o tempo de banho de 10 minutos para 5 minutos → economia de até 50%.
+- Utilize na posição “verão” sempre que possível (reduz em até 30% o consumo).
+- Avalie modelos mais modernos de chuveiro que consomem menos energia.
+    `,
+    'Cozinha': `
+**Geladeira:**
+- Nunca coloque alimentos quentes diretamente dentro.
+- Verifique se a borracha da porta está vedando bem.
+- Regule a temperatura (muitas vezes ela fica mais fria do que o necessário).
+- Evite abrir a porta com frequência desnecessária.
+
+**Fogão Elétrico:**
+- Se for cooktop elétrico, prefira usar panela de pressão para reduzir o tempo de preparo.
+- Sempre cozinhe maior quantidade de uma vez (e congele), em vez de usar todo dia por pouco tempo.
+    `,
+    'Sala': `
+**TV:**
+- Desligue da tomada quando não estiver usando (standby ainda consome energia).
+- Ajuste o brilho da tela para o modo econômico.
+    `,
+    'Iluminação': `
+**Iluminação (todos os cômodos):**
+- Instalar sensores de presença em garagem e corredor externo pode reduzir desperdício.
+- Aproveite iluminação natural sempre que possível.
+    `
+};
+
 
 interface EnergyTipsDashboardProps {
   rooms: Room[];
-  onEnergyTips: (room: Room) => Promise<SuggestEnergyTipsOutput>;
 }
 
-interface TipState {
-  isLoading: boolean;
-  content: string | null;
-}
+export default function EnergyTipsDashboard({ rooms }: EnergyTipsDashboardProps) {
 
-export default function EnergyTipsDashboard({ rooms, onEnergyTips }: EnergyTipsDashboardProps) {
-  const [tips, setTips] = useState<Record<string, TipState>>({});
-
-  const handleGenerateTips = async (room: Room) => {
-    setTips(prev => ({ ...prev, [room.id]: { isLoading: true, content: null } }));
-    const result = await onEnergyTips(room);
-    if (result) {
-        setTips(prev => ({ ...prev, [room.id]: { isLoading: false, content: result.tips } }));
-    } else {
-        setTips(prev => ({ ...prev, [room.id]: { isLoading: false, content: 'Falha ao gerar dicas.' } }));
-    }
-  };
-
-  const selectedAppliancesByRoom = (room: Room) => room.appliances.filter(a => a.selected).length;
+  const allTips = { ...tipsByRoom };
+  const roomNames = rooms.map(r => r.name);
+  const relevantTips = Object.keys(allTips).filter(key => roomNames.includes(key) || key === 'Iluminação');
 
   return (
     <Card>
@@ -45,40 +65,16 @@ export default function EnergyTipsDashboard({ rooms, onEnergyTips }: EnergyTipsD
       </CardHeader>
       <CardContent>
         <Accordion type="single" collapsible className="w-full">
-          {rooms.map(room => {
-            const tipState = tips[room.id] || { isLoading: false, content: null };
-            const hasSelectedAppliances = selectedAppliancesByRoom(room) > 0;
-
-            return (
-              <AccordionItem value={room.id} key={room.id}>
-                <AccordionTrigger>{room.name}</AccordionTrigger>
+          {relevantTips.map(tipKey => (
+            <AccordionItem value={tipKey} key={tipKey}>
+                <AccordionTrigger>{tipKey}</AccordionTrigger>
                 <AccordionContent className="space-y-4">
-                  {tipState.isLoading && (
-                    <div className="flex items-center justify-center p-4">
-                        <Loader2 className="h-6 w-6 animate-spin text-primary" />
-                    </div>
-                  )}
-                  {tipState.content ? (
                     <div className="prose prose-sm dark:prose-invert max-w-none">
-                      <ReactMarkdown>{tipState.content}</ReactMarkdown>
+                      <ReactMarkdown>{allTips[tipKey]}</ReactMarkdown>
                     </div>
-                  ) : (
-                    !tipState.isLoading && <p className="text-sm text-muted-foreground">Clique para gerar dicas para este cômodo com base nos aparelhos selecionados.</p>
-                  )}
-                  
-                  <Button 
-                    onClick={() => handleGenerateTips(room)} 
-                    disabled={tipState.isLoading || !hasSelectedAppliances} 
-                    size="sm"
-                    className="w-full sm:w-auto"
-                  >
-                    {tipState.isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : (tipState.content ? 'Gerar Novamente' : 'Gerar Dicas')}
-                  </Button>
-                  {!hasSelectedAppliances && <p className="text-xs text-destructive-foreground bg-destructive/80 p-2 rounded-md mt-2">Selecione ao menos um aparelho neste cômodo para gerar dicas.</p>}
                 </AccordionContent>
-              </AccordionItem>
-            );
-          })}
+            </AccordionItem>
+          ))}
         </Accordion>
       </CardContent>
     </Card>

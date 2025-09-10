@@ -8,8 +8,6 @@ import { Bed, ChefHat, HomeIcon, ShowerHead, Tv2, CarFront } from 'lucide-react'
 import AppHeader from '@/components/conta-flex/header';
 import FloorPlan from '@/components/conta-flex/floor-plan';
 import Sidebar from '@/components/conta-flex/sidebar';
-import type { SuggestEnergyTipsInput, SuggestEnergyTipsOutput } from '@/ai/flows/suggest-energy-tips';
-import { suggestEnergyTips } from '@/ai/flows/suggest-energy-tips';
 
 export interface Appliance {
   id: string;
@@ -191,35 +189,6 @@ export default function Home() {
     }
   };
 
-  const handleEnergyTips = async (room: Room): Promise<SuggestEnergyTipsOutput> => {
-    const input: SuggestEnergyTipsInput = {
-      roomName: room.name,
-      appliances: room.appliances
-        .filter(a => a.selected)
-        .map(a => ({ name: a.name, power: a.power }))
-    };
-    if (input.appliances.length === 0) {
-       toast({
-        variant: "destructive",
-        title: "Nenhum aparelho selecionado",
-        description: "Selecione ao menos um aparelho para obter dicas.",
-      });
-      return { tips: "" };
-    }
-    try {
-        const { tips } = await suggestEnergyTips(input);
-        return { tips };
-    } catch (error) {
-        console.error("AI tips failed:", error);
-        toast({
-            variant: "destructive",
-            title: "Falha ao Gerar Dicas",
-            description: "Não foi possível obter as dicas de economia. Por favor, tente novamente.",
-        });
-        return { tips: "" };
-    }
-};
-
   return (
     <div className="min-h-screen bg-background font-body text-foreground">
       <AppHeader />
@@ -241,7 +210,6 @@ export default function Home() {
               setResults={setResults}
               rooms={rooms}
               tariffFlagValues={tariffFlagValues}
-              onEnergyTips={handleEnergyTips}
             />
           </div>
         </div>
