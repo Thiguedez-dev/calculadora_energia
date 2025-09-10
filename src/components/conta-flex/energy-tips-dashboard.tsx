@@ -15,6 +15,12 @@ const tipsByRoom: Record<string, string> = {
 - Sempre que possível, troque por ventilador (que gasta quase 10x menos).
 - Mantenha portas e janelas fechadas quando estiver ligado.
     `,
+    'Quarto 2': `
+**Ventilador:**
+- Limpe as hélices regularmente → poeira acumulada reduz a eficiência.
+- Posicione o ventilador próximo a janelas ou portas para melhorar a circulação de ar.
+- Use em conjunto com cortinas ou persianas fechadas durante o dia para manter o quarto mais fresco.
+    `,
     'Banheiro': `
 **Chuveiro Elétrico:**
 - Reduza o tempo de banho de 10 minutos para 5 minutos → economia de até 50%.
