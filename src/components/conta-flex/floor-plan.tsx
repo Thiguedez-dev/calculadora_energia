@@ -14,7 +14,7 @@ interface FloorPlanProps {
     onApplianceChange: (roomId: string, applianceId: string, field: keyof Appliance, value: string | boolean) => void;
     onAddAppliance: (roomId: string) => void;
     onRemoveAppliance: (roomId: string, applianceId: string) => void;
-    onAiSuggest: (roomId: string, applianceId: string, applianceName: string) => Promise<void>;
+    onAiSuggest: (roomId: string, applianceId: string, applianceName: string) => void;
 }
 
 export default function FloorPlan({ rooms, iconMap, onApplianceChange, onAddAppliance, onRemoveAppliance, onAiSuggest }: FloorPlanProps) {

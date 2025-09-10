@@ -16,7 +16,7 @@ interface RoomCardProps {
   onAddAppliance: (roomId: string) => void;
   onRemoveAppliance: (roomId: string, applianceId: string) => void;
   onRemoveRoom: (roomId: string) => void;
-  onAiSuggest: (roomId: string, applianceId: string, applianceName: string) => Promise<void>;
+  onAiSuggest: (roomId: string, applianceId: string, applianceName: string) => void;
   isDialog?: boolean;
 }
 

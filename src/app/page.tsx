@@ -3,7 +3,6 @@
 
 import { useState, useEffect } from 'react';
 import { useToast } from "@/hooks/use-toast";
-import { suggestPowerConsumption, type SuggestPowerConsumptionInput } from '@/ai/flows/suggest-power-consumption';
 import { Bed, ChefHat, HomeIcon, ShowerHead, Tv2, CarFront } from 'lucide-react';
 import AppHeader from '@/components/conta-flex/header';
 import FloorPlan from '@/components/conta-flex/floor-plan';
@@ -207,33 +206,6 @@ export default function Home() {
     }));
   };
 
-  const handleAiSuggest = async (roomId: string, applianceId: string, applianceName: string) => {
-    handleApplianceChange(roomId, applianceId, 'isAiLoading', true);
-    try {
-      if (!applianceName.trim()) {
-        toast({
-          variant: "destructive",
-          title: "Nome do Aparelho Necessário",
-          description: "Por favor, insira um nome para o aparelho para obter uma sugestão.",
-        });
-        return;
-      }
-      const input: SuggestPowerConsumptionInput = { applianceName };
-      const { powerConsumption } = await suggestPowerConsumption(input);
-      const numericPower = powerConsumption.match(/\d+/)?.[0] || '0';
-      handleApplianceChange(roomId, applianceId, 'power', numericPower);
-    } catch (error) {
-      console.error("AI suggestion failed:", error);
-      toast({
-        variant: "destructive",
-        title: "Falha na Sugestão",
-        description: "Não foi possível obter a sugestão de consumo. Por favor, tente novamente.",
-      });
-    } finally {
-      handleApplianceChange(roomId, applianceId, 'isAiLoading', false);
-    }
-  };
-
   return (
     <div className="min-h-screen bg-background font-body text-foreground">
       <AppHeader />
@@ -244,7 +216,13 @@ export default function Home() {
           onApplianceChange={handleApplianceChange}
           onAddAppliance={addAppliance}
           onRemoveAppliance={removeAppliance}
-          onAiSuggest={handleAiSuggest}
+          onAiSuggest={() => {
+            toast({
+              variant: "destructive",
+              title: "Recurso Indisponível",
+              description: "A sugestão de potência por IA não está disponível.",
+            });
+          }}
         />
         <div className="w-full md:w-96 md:relative">
           <div className="md:sticky md:top-0 md:h-screen md:overflow-y-auto">

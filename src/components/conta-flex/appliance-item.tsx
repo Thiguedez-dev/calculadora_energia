@@ -1,3 +1,4 @@
+
 "use client"
 
 import type { FC } from 'react';
@@ -13,7 +14,7 @@ interface ApplianceItemProps {
   appliance: Appliance;
   onApplianceChange: (roomId: string, applianceId: string, field: keyof Appliance, value: string | boolean) => void;
   onRemoveAppliance: (roomId: string, applianceId: string) => void;
-  onAiSuggest: (roomId: string, applianceId: string, applianceName: string) => Promise<void>;
+  onAiSuggest: (roomId: string, applianceId: string, applianceName: string) => void;
 }
 
 const ApplianceItem: FC<ApplianceItemProps> = ({ roomId, appliance, onApplianceChange, onRemoveAppliance, onAiSuggest }) => {
@@ -62,8 +63,8 @@ const ApplianceItem: FC<ApplianceItemProps> = ({ roomId, appliance, onApplianceC
               variant="ghost"
               className="absolute right-1 top-1/2 -translate-y-1/2 h-8 w-8 text-primary"
               onClick={() => onAiSuggest(roomId, appliance.id, appliance.name)}
-              disabled={appliance.isAiLoading}
-              title="Sugerir Potência com IA"
+              disabled={true}
+              title="Sugerir Potência com IA (desabilitado)"
             >
               {appliance.isAiLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Wand2 className="h-4 w-4" />}
             </Button>
