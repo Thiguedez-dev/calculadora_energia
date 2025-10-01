@@ -47,20 +47,6 @@ export default function InfoPage() {
                 </p>
               </CardContent>
             </Card>
-
-            <Card>
-              <CardHeader>
-                <CardTitle>Energia Nuclear no Brasil</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4 text-muted-foreground">
-                <p>
-                  A energia nuclear, apesar de representar uma pequena fração da matriz energética brasileira (1,3% em 2024), desempenha um papel estratégico na geração de eletricidade. O Brasil possui duas usinas nucleares em operação, Angra 1 e Angra 2, localizadas no estado do Rio de Janeiro.
-                </p>
-                <p>
-                  A principal vantagem da energia nuclear é a sua capacidade de gerar uma grande quantidade de eletricidade de forma contínua e com baixa emissão de gases de efeito estufa. No entanto, ela também apresenta desafios importantes, como a gestão dos resíduos radioativos e os altos custos de construção e descomissionamento das usinas, além das preocupações com a segurança.
-                </p>
-              </CardContent>
-            </Card>
           </div>
         </div>
       </main>
