@@ -51,7 +51,7 @@ function EnergyMatrixChartComponent() {
   
   return (
     <div className="flex flex-col items-center">
-      <ChartContainer config={chartConfig} className="mx-auto aspect-square max-h-[400px] w-full">
+      <ChartContainer config={chartConfig} className="mx-auto aspect-square max-h-[330px] w-full">
           <ResponsiveContainer width="100%" height="100%">
               <PieChart>
                   <Tooltip
@@ -91,4 +91,5 @@ const EnergyMatrixChart = dynamic(() => Promise.resolve(EnergyMatrixChartCompone
 });
 
 export default EnergyMatrixChart;
+
 
