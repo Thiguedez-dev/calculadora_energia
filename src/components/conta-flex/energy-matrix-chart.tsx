@@ -3,7 +3,7 @@
 
 import * as React from "react";
 import dynamic from 'next/dynamic';
-import { Pie, PieChart, ResponsiveContainer, Cell, Tooltip, Legend } from "recharts";
+import { Pie, PieChart, ResponsiveContainer, Cell, Tooltip, Legend, LabelList } from "recharts";
 
 import {
   ChartConfig,
@@ -34,26 +34,6 @@ const chartConfig = data.reduce((acc, item) => {
 
 
 function EnergyMatrixChartComponent() {
-
-  const RADIAN = Math.PI / 180;
-  const renderCustomizedLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, percent, name }: any) => {
-    const radius = innerRadius + (outerRadius - innerRadius) * 1.15;
-    const x = cx + radius * Math.cos(-midAngle * RADIAN);
-    const y = cy + radius * Math.sin(-midAngle * RADIAN);
-
-    return (
-      <text
-        x={x}
-        y={y}
-        fill="hsl(var(--foreground))"
-        textAnchor={x > cx ? 'start' : 'end'}
-        dominantBaseline="central"
-        className="text-xs"
-      >
-        {`${(percent * 100).toFixed(1).replace('.', ',')}%`}
-      </text>
-    );
-  };
   
   return (
     <ChartContainer config={chartConfig} className="mx-auto aspect-square max-h-[450px]">
@@ -70,26 +50,30 @@ function EnergyMatrixChartComponent() {
                         )}
                     />}
                 />
-                <Legend 
-                    layout="vertical" 
-                    align="right" 
-                    verticalAlign="middle" 
-                    wrapperStyle={{ paddingLeft: '20px' }}
-                    formatter={(value) => chartConfig[value].label}
-                />
                 <Pie
                     data={data}
                     dataKey="value"
                     nameKey="name"
                     cx="50%"
                     cy="50%"
-                    outerRadius={120}
-                    labelLine={true}
-                    label={renderCustomizedLabel}
+                    outerRadius={180}
+                    labelLine={false}
                 >
                     {data.map((entry, index) => (
-                        <Cell key={`cell-${index}`} fill={entry.color} />
+                        <Cell key={`cell-${index}`} fill={entry.color} stroke={entry.color} />
                     ))}
+                     <LabelList
+                        dataKey="name"
+                        position="inside"
+                        fill="#fff"
+                        stroke="none"
+                        className="text-xs font-medium"
+                        formatter={(value: string, entry: any) => {
+                           const percent = entry.payload.value;
+                           if (percent < 4) return ''; // Hide label for very small slices
+                           return `${value} (${percent.toFixed(1).replace('.', ',')}%)`;
+                        }}
+                    />
                 </Pie>
             </PieChart>
         </ResponsiveContainer>
