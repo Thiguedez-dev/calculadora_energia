@@ -24,18 +24,6 @@ export default function InfoPage() {
           <div className="space-y-8">
             <Card>
               <CardHeader>
-                <CardTitle className="text-2xl font-bold">Matriz Energética Brasileira 2024</CardTitle>
-                <CardDescription>
-                  A seguir, apresentamos a distribuição das fontes de energia que compõem a matriz energética do Brasil em 2024.
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <EnergyMatrixChart />
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader>
                 <CardTitle>O que é a Matriz Energética?</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4 text-muted-foreground">
@@ -45,6 +33,18 @@ export default function InfoPage() {
                 <p>
                   Analisar a matriz energética é fundamental para entender a dependência de um país em relação a certas fontes de energia, avaliar seu impacto ambiental e planejar o futuro do setor energético. Uma matriz diversificada, com forte presença de fontes renováveis, é geralmente mais segura, sustentável e resiliente.
                 </p>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-2xl font-bold">Matriz Energética Brasileira 2024</CardTitle>
+                <CardDescription>
+                  A seguir, apresentamos a distribuição das fontes de energia que compõem a matriz energética do Brasil em 2024.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <EnergyMatrixChart />
               </CardContent>
             </Card>
           </div>
