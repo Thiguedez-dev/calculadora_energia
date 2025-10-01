@@ -2,10 +2,11 @@
 "use client";
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
-import { Calculator, Loader2, AlertTriangle } from 'lucide-react';
+import { Calculator, Loader2, AlertTriangle, Info } from 'lucide-react';
 import SettingsAccordion from '@/components/conta-flex/settings-accordion';
 import ResultsDisplay from '@/components/conta-flex/results-display';
 import type { Settings, Results, Room, TariffFlag } from '@/app/page';
@@ -110,6 +111,15 @@ export default function Sidebar({ settings, onSettingsChange, results, setResult
                   <EnergyTipsDashboard rooms={rooms} />
                 </motion.div>
             )}
+
+            <div className="mt-auto pt-8 text-center">
+                 <Button asChild variant="outline">
+                    <Link href="/info">
+                        <Info className="mr-2 h-4 w-4" />
+                        Saiba Mais
+                    </Link>
+                 </Button>
+            </div>
         </aside>
     );
 }
