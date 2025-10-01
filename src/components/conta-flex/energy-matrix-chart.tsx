@@ -3,7 +3,7 @@
 
 import * as React from "react";
 import dynamic from 'next/dynamic';
-import { Pie, PieChart, ResponsiveContainer, Cell, Tooltip, LabelList } from "recharts";
+import { Pie, PieChart, ResponsiveContainer, Cell, Tooltip } from "recharts";
 
 import {
   ChartConfig,
@@ -62,18 +62,6 @@ function EnergyMatrixChartComponent() {
                     {data.map((entry, index) => (
                         <Cell key={`cell-${index}`} fill={entry.color} stroke={entry.color} />
                     ))}
-                     <LabelList
-                        dataKey="name"
-                        position="inside"
-                        fill="#fff"
-                        stroke="none"
-                        className="text-xs font-medium"
-                        formatter={(value: string, entry: any) => {
-                           const percent = entry.value;
-                           if (percent < 4) return ''; // Hide label for very small slices
-                           return `${value} (${percent.toFixed(1).replace('.', ',')}%)`;
-                        }}
-                    />
                 </Pie>
             </PieChart>
         </ResponsiveContainer>
