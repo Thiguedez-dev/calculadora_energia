@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import AppHeader from '@/components/conta-flex/header';
 import EnergyMatrixChart from '@/components/conta-flex/energy-matrix-chart';
+import ElectricalMatrixChart from '@/components/conta-flex/electrical-matrix-chart';
 
 export default function InfoPage() {
   return (
@@ -45,6 +46,32 @@ export default function InfoPage() {
               </CardHeader>
               <CardContent>
                 <EnergyMatrixChart />
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle>O que é a Matriz Elétrica?</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4 text-muted-foreground">
+                <p>
+                  A matriz elétrica é um recorte da matriz energética e representa o conjunto de fontes utilizadas exclusivamente para a geração de energia elétrica. Enquanto a matriz energética inclui fontes para transportes (gasolina, diesel) e aquecimento (gás natural), a matriz elétrica foca apenas no que é transformado em eletricidade.
+                </p>
+                <p>
+                  No Brasil, a matriz elétrica é predominantemente renovável, graças à grande participação das usinas hidrelétricas.
+                </p>
+              </CardContent>
+            </Card>
+
+             <Card>
+              <CardHeader>
+                <CardTitle className="text-2xl font-bold">Matriz Elétrica Brasileira 2024</CardTitle>
+                <CardDescription>
+                  Distribuição das fontes para geração de energia elétrica no Brasil em 2024.
+                </CardDescription>
+              </Header>
+              <CardContent>
+                <ElectricalMatrixChart />
               </CardContent>
             </Card>
           </div>
