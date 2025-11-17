@@ -69,7 +69,7 @@ export default function InfoPage() {
                 <CardDescription>
                   Distribuição das fontes para geração de energia elétrica no Brasil em 2024.
                 </CardDescription>
-              </Header>
+              </CardHeader>
               <CardContent>
                 <ElectricalMatrixChart />
               </CardContent>
